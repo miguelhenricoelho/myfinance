@@ -4,8 +4,6 @@
 
 Aplicação web full stack de gestão financeira pessoal: contas, receitas, despesas, cartões, metas e orçamentos, com dashboard e relatórios.
 
-![Página inicial](docs/telas/pagina-inicial.png)
-
 ## Stack
 
 | Camada | Tecnologias |
@@ -100,16 +98,6 @@ npm test
 | `npm run db:seed` | Insere categorias padrão e o administrador |
 | `npm run db:reset` | Recria o banco do zero com os dados iniciais |
 | `npm test` | Roda os testes de integração |
-
-## Telas
-
-| Login | Cadastro |
-|---|---|
-| ![Login](docs/telas/login.png) | ![Cadastro](docs/telas/cadastro.png) |
-
-| Painel | Celular |
-|---|---|
-| ![Painel](docs/telas/dashboard.png) | ![Menu no celular](docs/telas/celular-menu.png) |
 
 ## Fluxo de branches
 

@@ -9,7 +9,7 @@ Aplicação web full stack de gestão financeira pessoal: contas, receitas, desp
 | Camada | Tecnologias |
 |---|---|
 | Frontend | React + Vite, React Router, Axios, CSS Modules |
-| Backend | Node.js + Express, Sequelize |
+| Backend | Node.js + Express, Sequelize, JWT, bcrypt, Zod |
 | Banco | PostgreSQL |
 | Testes | Jest + Supertest |
 
@@ -18,8 +18,9 @@ Aplicação web full stack de gestão financeira pessoal: contas, receitas, desp
 | Parte | Branch | Conteúdo | Status |
 |---|---|---|---|
 | 1 | `dev-1` | Planejamento e modelagem, estrutura do projeto e protótipo navegável | ✅ Entregue |
-| 2 | `dev-2` | Contas, categorias, receitas, despesas, dashboard e relatórios | ⏳ |
-| 3 | `dev-3` | Cartões, parcelas, recorrências, transferências, metas, orçamentos, testes e deploy | ⏳ |
+| 2 | `dev-2` | Autenticação com JWT, contas, categorias, receitas, despesas, pagamentos e perfil | ✅ Entregue |
+| 3 | `dev-3` | Dashboard com gráficos e relatórios com exportação | ⏳ |
+| 4 | `dev-4` | Transferências, metas, orçamentos, testes e publicação | ⏳ |
 
 ## Documentação
 
@@ -41,7 +42,7 @@ Aplicação web full stack de gestão financeira pessoal: contas, receitas, desp
 ```bash
 git clone https://github.com/miguelhenricoelho/myfinance.git
 cd myfinance
-git checkout dev-1
+git checkout dev
 ```
 
 ### 2. Backend
@@ -52,7 +53,11 @@ npm install
 cp .env.example .env
 ```
 
-Abra o `.env` e coloque em `DB_USER` e `DB_PASSWORD` o usuário e a senha do seu PostgreSQL.
+Abra o `.env` e ajuste:
+
+- `DB_USER` e `DB_PASSWORD`: o usuário e a senha do seu PostgreSQL
+- `JWT_SECRET`: qualquer texto longo e aleatório
+- `ADMIN_PASSWORD`: a senha do administrador que o seeder vai criar (mínimo 8 caracteres)
 
 Depois crie os bancos, as tabelas e os dados iniciais:
 
@@ -60,7 +65,7 @@ Depois crie os bancos, as tabelas e os dados iniciais:
 npm run db:create                    # cria o banco myfinance
 npm run db:create:test               # cria o banco myfinance_test (para os testes)
 npm run db:migrate                   # cria as tabelas
-npm run db:seed                      # categorias padrão
+npm run db:seed                      # categorias padrão e usuário administrador
 npm run dev                          # API em http://localhost:3333/api
 ```
 
@@ -91,9 +96,9 @@ npm test
 | `npm run db:create` / `db:create:test` | Cria o banco de desenvolvimento / de testes |
 | `npm run db:migrate` | Aplica as migrations |
 | `npm run db:migrate:undo` | Desfaz todas as migrations |
-| `npm run db:seed` | Insere as categorias padrão |
+| `npm run db:seed` | Insere as categorias padrão e o administrador |
 | `npm run db:reset` | Recria o banco do zero com os dados iniciais |
-| `npm test` | Roda os testes da API e da integridade do banco |
+| `npm test` | Roda os testes das regras de negócio, da API e do banco |
 
 ## Fluxo de branches
 

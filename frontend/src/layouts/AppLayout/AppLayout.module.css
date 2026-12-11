@@ -94,6 +94,23 @@
   border-top: 1px solid rgba(243, 239, 230, 0.12);
 }
 
+.profile {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  margin: -6px 0 -6px -6px;
+  padding: 6px;
+  border-radius: 12px;
+  transition: background-color var(--dur);
+}
+
+.profile:hover,
+.profileOn {
+  background: rgba(243, 239, 230, 0.08);
+}
+
 .avatar {
   display: grid;
   flex-shrink: 0;
@@ -194,12 +211,14 @@
     z-index: 40;
     width: min(300px, 84vw);
     transform: translateX(-104%);
-    transition: transform 360ms var(--ease-out);
-    box-shadow: 24px 0 60px -20px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 360ms var(--ease-out),
+      box-shadow 360ms var(--ease-out);
   }
 
   .open {
     transform: none;
+    box-shadow: 24px 0 60px -20px rgba(0, 0, 0, 0.4);
   }
 
   .closeBtn {

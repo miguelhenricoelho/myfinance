@@ -2,6 +2,7 @@ import { ArrowDownLeft, ArrowRight, ArrowUpRight, BarChart3, CreditCard, PiggyBa
 import Logo from '../../components/Logo/Logo';
 import Button from '../../components/Button/Button';
 import Reveal from '../../components/Reveal/Reveal';
+import { useAuth } from '../../contexts/auth/useAuth';
 import { useCountUp } from '../../hooks/useCountUp/useCountUp';
 import { splitCents } from '../../utils/format/format';
 import styles from './Home.module.css';
@@ -100,6 +101,8 @@ function HeroPreview() {
 }
 
 export default function Home() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <div className={styles.page}>
       <header className={styles.nav}>
@@ -110,12 +113,20 @@ export default function Home() {
             <a href="#recursos">Recursos</a>
           </nav>
           <div className={styles.navCta}>
-            <Button to="/entrar" variant="ghost" size="sm">
-              Entrar
-            </Button>
-            <Button to="/criar-conta" size="sm">
-              Criar conta
-            </Button>
+            {isAuthenticated ? (
+              <Button to="/app" size="sm" iconRight={ArrowRight}>
+                Abrir o painel
+              </Button>
+            ) : (
+              <>
+                <Button to="/entrar" variant="ghost" size="sm">
+                  Entrar
+                </Button>
+                <Button to="/criar-conta" size="sm">
+                  Criar conta
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -134,12 +145,14 @@ export default function Home() {
               dinheiro está indo.
             </p>
             <div className={styles.heroCta}>
-              <Button to="/criar-conta" size="lg" iconRight={ArrowRight}>
-                Começar agora
+              <Button to={isAuthenticated ? '/app' : '/criar-conta'} size="lg" iconRight={ArrowRight}>
+                {isAuthenticated ? 'Abrir o painel' : 'Começar agora'}
               </Button>
-              <Button to="/entrar" size="lg" variant="secondary">
-                Já tenho conta
-              </Button>
+              {!isAuthenticated && (
+                <Button to="/entrar" size="lg" variant="secondary">
+                  Já tenho conta
+                </Button>
+              )}
             </div>
             <p className={styles.note}>Gratuito, sem anúncios e com seus dados só para você.</p>
           </div>
@@ -244,8 +257,8 @@ export default function Home() {
             <h2 className={styles.finalTitle}>
               Comece hoje com o <em>saldo de hoje.</em>
             </h2>
-            <Button to="/criar-conta" size="lg" iconRight={ArrowRight}>
-              Criar minha conta
+            <Button to={isAuthenticated ? '/app' : '/criar-conta'} size="lg" iconRight={ArrowRight}>
+              {isAuthenticated ? 'Abrir o painel' : 'Criar minha conta'}
             </Button>
           </Reveal>
         </section>

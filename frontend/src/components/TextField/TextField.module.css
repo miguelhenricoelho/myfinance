@@ -106,3 +106,48 @@
     transform: translateY(-4px);
   }
 }
+
+/* Select, textarea e prefixo */
+.select {
+  appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--tinta-3);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.textarea {
+  height: auto;
+  min-height: 96px;
+  padding: 13px 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.prefix {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--tinta-3);
+  font-size: 15px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hasPrefix .input {
+  padding-left: 46px;
+  font-variant-numeric: tabular-nums;
+}
+
+.input:disabled {
+  background: var(--papel-2);
+  color: var(--tinta-3);
+  cursor: not-allowed;
+}

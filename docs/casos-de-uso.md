@@ -56,24 +56,24 @@ flowchart LR
 | Código | Caso de uso | Ator | Parte |
 |---|---|---|---|
 | UC01 | Ver página inicial | Visitante | 1 |
-| UC02 | Criar conta | Visitante | 1 (tela) · Autenticação |
-| UC03 | Entrar | Visitante | 1 (tela) · Autenticação |
-| UC18 | Sair | Usuário | Autenticação |
-| UC05 | Ver dashboard | Usuário | 1 (estrutura) · 2 (indicadores) |
+| UC02 | Criar conta | Visitante | 1 (tela) · 2 |
+| UC03 | Entrar | Visitante | 1 (tela) · 2 |
+| UC18 | Sair | Usuário | 2 |
+| UC05 | Ver dashboard | Usuário | 1 (estrutura) · 2 (indicadores) · 3 (gráficos) |
 | UC06 | Gerenciar perfil | Usuário | 2 |
 | UC07 | Gerenciar contas financeiras | Usuário | 2 |
 | UC08 | Gerenciar categorias | Usuário | 2 |
 | UC09 | Registrar receitas e despesas | Usuário | 2 |
 | UC10 | Pagar ou receber lançamento | Usuário | 2 |
-| UC17 | Consultar e exportar relatórios | Usuário | 2 |
-| UC04 | Recuperar senha | Visitante | 3 |
-| UC11 | Transferir entre contas | Usuário | 3 |
-| UC12 | Gerenciar cartões e faturas | Usuário | 3 |
-| UC13 | Registrar compra parcelada | Usuário | 3 |
-| UC14 | Gerenciar despesas recorrentes | Usuário | 3 |
-| UC15 | Gerenciar metas e aportes | Usuário | 3 |
-| UC16 | Definir orçamento mensal | Usuário | 3 |
-| UC19 a UC21 | Área administrativa | Administrador | 3 |
+| UC17 | Consultar e exportar relatórios | Usuário | 3 |
+| UC04 | Recuperar senha | Visitante | 4 |
+| UC11 | Transferir entre contas | Usuário | 4 |
+| UC12 | Gerenciar cartões e faturas | Usuário | 4 |
+| UC13 | Registrar compra parcelada | Usuário | 4 |
+| UC14 | Gerenciar despesas recorrentes | Usuário | 4 |
+| UC15 | Gerenciar metas e aportes | Usuário | 4 |
+| UC16 | Definir orçamento mensal | Usuário | 4 |
+| UC19 a UC21 | Área administrativa | Administrador | 4 |
 
 ## Detalhe dos casos de uso
 
@@ -89,13 +89,26 @@ flowchart LR
 - **Fluxos alternativos:**
   - E-mail já cadastrado → mensagem "Já existe uma conta com este e-mail" (RN001).
   - Senha com menos de 8 caracteres → erro no campo senha (RN002).
-- **Na Parte 1:** a tela existe e valida os campos; a gravação no banco entra junto com a autenticação.
 
 ### UC03 · Entrar
 
 - **Ator:** Visitante
-- **Fluxo principal:** informa e-mail e senha → o sistema confere os dados → abre o painel.
+- **Fluxo principal:** informa e-mail e senha → o sistema confere o hash da senha → devolve um token JWT → abre o painel ou a página que a pessoa tentou abrir antes.
 - **Fluxos alternativos:**
   - E-mail ou senha incorretos → mensagem única, sem revelar qual dos dois está errado.
   - Conta desativada → acesso negado (RN007).
-- **Na Parte 1:** a tela existe e valida os campos; a verificação na API entra junto com a autenticação.
+  - Mais de 10 tentativas erradas em 15 minutos → bloqueio temporário.
+
+### UC10 · Pagar ou receber lançamento
+
+- **Ator:** Usuário
+- **Fluxo principal:** escolhe um lançamento pendente → clica em "Pagar" (despesa) ou "Receber" (receita) → confirma a data e a conta → o sistema marca como pago/recebido, grava a data e cria a movimentação na conta, tudo numa única transação do banco → o saldo da conta é atualizado.
+- **Fluxos alternativos:**
+  - Lançamento já pago, recebido ou cancelado → recusado, sem gerar outra movimentação (RN039).
+  - Conta desativada → recusado.
+  - Cancelar um lançamento efetivado → o sistema cria a movimentação contrária (estorno) e o saldo volta ao valor anterior (RN030, RN038).
+
+### UC18 · Sair
+
+- **Ator:** Usuário
+- **Fluxo principal:** clica em sair → o token é apagado do navegador → volta para a tela de login.

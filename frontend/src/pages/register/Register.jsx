@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import AuthLayout from '../../layouts/AuthLayout/AuthLayout';
 import AuthShowcase from '../../components/AuthShowcase/AuthShowcase';
 import TextField from '../../components/TextField/TextField';
 import Button from '../../components/Button/Button';
+import { useAuth } from '../../contexts/auth/useAuth';
+import { parseApiError } from '../../services/api/api';
 import { passwordStrength, validateEmail, validateName, validatePassword } from '../../utils/validation/validation';
 import styles from './Register.module.css';
 
@@ -13,21 +15,22 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const strengthLabels = ['Muito curta', 'Fraca', 'Razoável', 'Boa', 'Forte'];
 
 export default function Register() {
-  const navigate = useNavigate();
+  const { signUp } = useAuth();
 
   const [form, setForm] = useState({ name: '', email: '', password: '', phone: '', birthDate: '' });
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const strength = passwordStrength(form.password);
 
   const update = (field) => (e) => {
     setForm((f) => ({ ...f, [field]: e.target.value }));
     if (errors[field]) setErrors((err) => ({ ...err, [field]: '' }));
+    if (formError) setFormError('');
   };
 
-  // Protótipo navegável: valida os campos e abre o painel.
-  // A integração com a API entra junto com a autenticação, numa próxima parte.
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {
       name: validateName(form.name),
@@ -37,7 +40,21 @@ export default function Register() {
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
 
-    navigate('/app');
+    setSubmitting(true);
+    try {
+      await signUp({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        phone: form.phone.trim() || undefined,
+        birthDate: form.birthDate || undefined,
+      });
+    } catch (err) {
+      const { message, fields } = parseApiError(err);
+      setErrors(fields);
+      setFormError(Object.keys(fields).length ? '' : message);
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -57,6 +74,11 @@ export default function Register() {
       }
     >
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        {formError && (
+          <div className={styles.alert} role="alert">
+            {formError}
+          </div>
+        )}
 
         <TextField
           label="Nome completo"
@@ -122,7 +144,7 @@ export default function Register() {
           />
         </div>
 
-        <Button type="submit" size="lg" block iconRight={ArrowRight}>
+        <Button type="submit" size="lg" block loading={submitting} iconRight={ArrowRight}>
           Criar minha conta
         </Button>
       </form>

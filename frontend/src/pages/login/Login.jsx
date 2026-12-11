@@ -1,27 +1,30 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import AuthLayout from '../../layouts/AuthLayout/AuthLayout';
 import AuthShowcase from '../../components/AuthShowcase/AuthShowcase';
 import TextField from '../../components/TextField/TextField';
 import Button from '../../components/Button/Button';
+import { useAuth } from '../../contexts/auth/useAuth';
+import { parseApiError } from '../../services/api/api';
 import { validateEmail } from '../../utils/validation/validation';
 import styles from './Login.module.css';
 
 export default function Login() {
-  const navigate = useNavigate();
+  const { signIn } = useAuth();
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const update = (field) => (e) => {
     setForm((f) => ({ ...f, [field]: e.target.value }));
     if (errors[field]) setErrors((err) => ({ ...err, [field]: '' }));
+    if (formError) setFormError('');
   };
 
-  // Protótipo navegável: valida os campos e abre o painel.
-  // A integração com a API entra junto com a autenticação, numa próxima parte.
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {
       email: validateEmail(form.email),
@@ -30,7 +33,16 @@ export default function Login() {
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
 
-    navigate('/app');
+    setSubmitting(true);
+    try {
+      // O redirecionamento acontece no PublicOnlyRoute assim que a sessão começa
+      await signIn({ email: form.email.trim(), password: form.password });
+    } catch (err) {
+      const { message, fields } = parseApiError(err);
+      setErrors(fields);
+      setFormError(message);
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -50,6 +62,11 @@ export default function Login() {
       }
     >
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        {formError && (
+          <div className={styles.alert} role="alert">
+            {formError}
+          </div>
+        )}
 
         <TextField
           label="E-mail"
@@ -71,7 +88,7 @@ export default function Login() {
           error={errors.password}
         />
 
-        <Button type="submit" size="lg" block iconRight={ArrowRight}>
+        <Button type="submit" size="lg" block loading={submitting} iconRight={ArrowRight}>
           Entrar
         </Button>
       </form>

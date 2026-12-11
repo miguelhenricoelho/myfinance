@@ -7,3 +7,26 @@
 .form button[type='submit'] {
   margin-top: 8px;
 }
+
+.alert {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--despesa-tint);
+  color: var(--despesa);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  animation: shake 380ms var(--ease-out);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}

@@ -1,11 +1,22 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LogOut, Menu, UserRound, X } from 'lucide-react';
+import { LogOut, Menu, X } from 'lucide-react';
 import Logo from '../../components/Logo/Logo';
+import { useAuth } from '../../contexts/auth/useAuth';
 import { navigation } from './navigation';
 import styles from './AppLayout.module.css';
 
+const initials = (name = '') =>
+  name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+
 export default function AppLayout() {
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
@@ -16,8 +27,10 @@ export default function AppLayout() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // Por enquanto "sair" só volta para a tela de login (a sessão real chega com a autenticação)
-  const handleSignOut = () => navigate('/entrar', { replace: true });
+  const handleSignOut = () => {
+    signOut();
+    navigate('/entrar', { replace: true });
+  };
 
   return (
     <div className={styles.shell}>
@@ -59,13 +72,20 @@ export default function AppLayout() {
         </nav>
 
         <div className={styles.me}>
-          <span className={styles.avatar} aria-hidden="true">
-            <UserRound size={18} strokeWidth={1.8} />
-          </span>
-          <div className={styles.meText}>
-            <strong>Seu perfil</strong>
-            <span>Disponível na parte 2</span>
-          </div>
+          <NavLink
+            to="/app/perfil"
+            onClick={() => setOpen(false)}
+            className={({ isActive }) => `${styles.profile} ${isActive ? styles.profileOn : ''}`}
+            title="Meu perfil"
+          >
+            <span className={styles.avatar} aria-hidden="true">
+              {initials(user?.name)}
+            </span>
+            <span className={styles.meText}>
+              <strong>{user?.name}</strong>
+              <span>{user?.email}</span>
+            </span>
+          </NavLink>
           <button className={styles.logout} onClick={handleSignOut} aria-label="Sair da conta" title="Sair">
             <LogOut size={18} strokeWidth={1.7} />
           </button>

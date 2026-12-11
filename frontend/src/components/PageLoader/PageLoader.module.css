@@ -1,0 +1,35 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--cedula);
+  color: var(--sobre-cedula);
+  animation: breathe 1.4s var(--ease-out) infinite alternate;
+}
+
+.mark span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 38px;
+  line-height: 1;
+  transform: translateY(-3px);
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

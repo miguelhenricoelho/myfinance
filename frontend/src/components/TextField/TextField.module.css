@@ -1,0 +1,108 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-md);
+  background: var(--cartao);
+  font-size: 16px;
+  transition:
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--tinta-3);
+}
+
+.input:hover {
+  border-color: var(--linha-forte);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--cedula-2);
+  box-shadow: 0 0 0 4px var(--cedula-tint);
+  background: #fff;
+}
+
+.input[type='date'] {
+  color: var(--tinta);
+}
+
+.control:has(.toggle) .input {
+  padding-right: 50px;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--tinta-3);
+  transform: translateY(-50%);
+  transition: color var(--dur), background-color var(--dur);
+}
+
+.toggle:hover {
+  color: var(--tinta);
+  background: var(--papel-2);
+}
+
+.invalid .input {
+  border-color: var(--despesa);
+}
+
+.invalid .input:focus {
+  box-shadow: 0 0 0 4px var(--despesa-tint);
+}
+
+.error,
+.hint {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.error {
+  color: var(--despesa);
+  animation: appear 260ms var(--ease-out);
+}
+
+.hint {
+  color: var(--tinta-3);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

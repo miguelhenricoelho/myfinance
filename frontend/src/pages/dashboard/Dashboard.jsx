@@ -1,13 +1,20 @@
 import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { AlertTriangle, ArrowDownLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import Button from '../../components/Button/Button';
 import Money from '../../components/Money/Money';
+import ChartCard from '../../components/ChartCard/ChartCard';
+import StatusTag from '../../components/StatusTag/StatusTag';
+import IncomeExpenseChart from '../../components/charts/IncomeExpenseChart';
+import BalanceChart from '../../components/charts/BalanceChart';
+import ExpenseTrendChart from '../../components/charts/ExpenseTrendChart';
+import CategoryBars from '../../components/charts/CategoryBars';
 import { useAuth } from '../../contexts/auth/useAuth';
 import { useResource } from '../../hooks/useResource/useResource';
+import { dashboardApi } from '../../services/dashboard/dashboard';
 import { accountsApi } from '../../services/accounts/accounts';
 import { transactionsApi } from '../../services/transactions/transactions';
-import { formatMoney, monthBounds, monthLabel } from '../../utils/format/format';
+import { formatDay, formatMoney, monthLabel } from '../../utils/format/format';
 import styles from './Dashboard.module.css';
 
 const greeting = () => {
@@ -18,61 +25,65 @@ const greeting = () => {
   return 'Boa noite';
 };
 
-// Dados que não dependem do mês: contas e progresso dos primeiros passos
-const loadOverview = async () => {
+// Progresso dos primeiros passos (não depende do mês)
+const loadSteps = async () => {
   const [accounts, anyTransaction, anySettled] = await Promise.all([
     accountsApi.list({ status: 'active' }),
     transactionsApi.list({ limit: 1 }),
     transactionsApi.list({ status: 'settled', limit: 1 }),
   ]);
-  return { accounts, hasTransactions: anyTransaction.total > 0, hasSettled: anySettled.total > 0 };
+  return { accounts: accounts.items, hasTransactions: anyTransaction.total > 0, hasSettled: anySettled.total > 0 };
 };
+
+const loadLists = async () => {
+  const [recent, upcoming] = await Promise.all([dashboardApi.recent({ limit: 5 }), dashboardApi.upcoming({ limit: 5 })]);
+  return { recent, upcoming };
+};
+
+const isEmptySeries = (rows, keys) => !rows?.length || rows.every((r) => keys.every((k) => !r[k]));
 
 export default function Dashboard() {
   const { user, isNewUser } = useAuth();
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
-  const { data: overview } = useResource(loadOverview, null);
+  const { data: steps } = useResource(loadSteps, null);
+  const { data: lists } = useResource(loadLists, { recent: [], upcoming: [] });
 
-  // RN009: indicadores do mês selecionado
-  const monthLoader = useCallback(() => transactionsApi.list({ ...monthBounds(month), limit: 1 }).then((r) => r.summary), [month]);
-  const { data: summary } = useResource(monthLoader, null);
+  // RN009: tudo o que depende do mês selecionado
+  const loadMonth = useCallback(async () => {
+    const params = { month: month.getMonth() + 1, year: month.getFullYear() };
+    const [summary, comparison12, categories, evolution] = await Promise.all([
+      dashboardApi.summary(params),
+      dashboardApi.monthlyComparison({ ...params, months: 12 }),
+      dashboardApi.expensesByCategory(params),
+      dashboardApi.balanceEvolution({ ...params, months: 6 }),
+    ]);
+    return { summary, comparison12, comparison6: comparison12.slice(-6), categories, evolution };
+  }, [month]);
+  const { data, loading } = useResource(loadMonth, null);
 
   const shiftMonth = (delta) => setMonth((m) => new Date(m.getFullYear(), m.getMonth() + delta, 1));
 
   const firstName = user?.name?.split(' ')[0] ?? '';
-  const accounts = overview?.accounts.items ?? [];
+  const summary = data?.summary;
+  const accounts = steps?.accounts ?? [];
 
-  const steps = [
-    {
-      title: 'Cadastrar suas contas financeiras',
-      text: 'Conta corrente, poupança, carteira: cada uma com o saldo de hoje.',
-      done: accounts.length > 0,
-      to: '/app/contas',
-    },
-    {
-      title: 'Registrar as primeiras receitas e despesas',
-      text: 'Com categoria, conta e vencimento.',
-      done: Boolean(overview?.hasTransactions),
-      to: '/app/lancamentos',
-    },
-    {
-      title: 'Pagar ou receber um lançamento',
-      text: 'É nesse momento que o saldo da conta muda.',
-      done: Boolean(overview?.hasSettled),
-      to: '/app/lancamentos',
-    },
+  const stepList = [
+    { title: 'Cadastrar suas contas financeiras', text: 'Conta corrente, poupança, carteira: cada uma com o saldo de hoje.', done: accounts.length > 0, to: '/app/contas' },
+    { title: 'Registrar as primeiras receitas e despesas', text: 'Com categoria, conta e vencimento.', done: Boolean(steps?.hasTransactions), to: '/app/lancamentos' },
+    { title: 'Pagar ou receber um lançamento', text: 'É nesse momento que o saldo da conta muda.', done: Boolean(steps?.hasSettled), to: '/app/lancamentos' },
   ];
-  const doneCount = steps.filter((s) => s.done).length;
+  const doneCount = stepList.filter((s) => s.done).length;
+  const showSteps = steps && doneCount < 3;
 
   const kpis = [
     { key: 'income', label: 'Receitas recebidas', tone: 'receita', value: summary?.income.realized, foot: 'A receber', footValue: summary?.income.pending },
     { key: 'expense', label: 'Despesas pagas', tone: 'despesa', value: summary?.expense.realized, foot: 'A pagar', footValue: summary?.expense.pending },
-    { key: 'result', label: 'Resultado do mês', tone: 'tinta', value: summary?.result, foot: 'Lançamentos', footValue: null, count: summary?.count },
+    { key: 'result', label: 'Resultado do mês', tone: 'tinta', value: summary?.result, foot: 'Lançamentos', count: summary?.transactions },
   ];
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${loading && data ? styles.refreshing : ''}`}>
       <header className={styles.head}>
         <div>
           <h1 className={styles.title}>
@@ -97,12 +108,13 @@ export default function Dashboard() {
         </div>
       </header>
 
+      {/* Indicadores */}
       <section className={styles.hero}>
         <article className={`${styles.card} ${styles.balance}`}>
           <span className={styles.k}>
             Saldo total{accounts.length > 0 && ` em ${accounts.length === 1 ? '1 conta' : `${accounts.length} contas`}`}
           </span>
-          <Money value={overview?.accounts.totalBalance ?? 0} size="lg" className={styles.big} />
+          <Money value={summary?.totalBalance ?? 0} size="lg" className={styles.big} />
           {accounts.length > 0 ? (
             <div className={styles.split}>
               {accounts.slice(0, 3).map((a) => (
@@ -139,7 +151,18 @@ export default function Dashboard() {
         ))}
       </section>
 
-      <section className={styles.grid}>
+      {summary?.overdue.count > 0 && (
+        <Link to="/app/lancamentos" className={styles.alert}>
+          <AlertTriangle size={18} strokeWidth={1.8} />
+          <span>
+            {summary.overdue.count === 1 ? '1 conta vencida' : `${summary.overdue.count} contas vencidas`} somando{' '}
+            <b className="num">{formatMoney(summary.overdue.total)}</b>
+          </span>
+          <ArrowRight size={16} strokeWidth={1.8} className={styles.alertArrow} />
+        </Link>
+      )}
+
+      {showSteps && (
         <article className={`${styles.card} ${styles.onboarding}`}>
           <div className={styles.cardHead}>
             <h2>Primeiros passos</h2>
@@ -148,9 +171,8 @@ export default function Dashboard() {
           <div className={styles.bar} aria-hidden="true">
             <i style={{ width: `${(doneCount / 3) * 100}%` }} />
           </div>
-
           <ol className={styles.steps}>
-            {steps.map((step, i) => (
+            {stepList.map((step, i) => (
               <li key={step.title} className={step.done ? styles.done : ''}>
                 <span className={styles.bullet}>{step.done ? <Check size={14} strokeWidth={2.6} /> : i + 1}</span>
                 <div>
@@ -166,17 +188,115 @@ export default function Dashboard() {
             ))}
           </ol>
         </article>
+      )}
 
-        <article className={`${styles.card} ${styles.empty}`}>
+      {/* Gráficos 1 e 2 */}
+      <section className={styles.rowWide}>
+        <ChartCard
+          title="Receitas x despesas"
+          subtitle="Recebido e pago nos últimos 6 meses"
+          legend={[
+            { label: 'Receitas', color: 'var(--receita)' },
+            { label: 'Despesas', color: 'var(--despesa)' },
+          ]}
+          empty={data && isEmptySeries(data.comparison6, ['income', 'expense'])}
+          emptyText="Quando você pagar ou receber lançamentos, a comparação aparece aqui."
+        >
+          {data && <IncomeExpenseChart data={data.comparison6} />}
+        </ChartCard>
+
+        <ChartCard
+          title="Para onde foi o dinheiro"
+          subtitle={`Despesas pagas em ${monthLabel(month).split(' ')[0].toLowerCase()}`}
+          empty={data && !data.categories.items.length}
+          emptyText="Nenhuma despesa paga neste mês."
+        >
+          {data && <CategoryBars items={data.categories.items} />}
+        </ChartCard>
+      </section>
+
+      {/* Gráficos 3 e 4 */}
+      <section className={styles.rowHalf}>
+        <ChartCard title="Evolução do saldo" subtitle="Saldo total no fim de cada mês" empty={data && isEmptySeries(data.evolution, ['balance'])}>
+          {data && <BalanceChart data={data.evolution} />}
+        </ChartCard>
+
+        <ChartCard
+          title="Despesas mensais"
+          subtitle="Últimos 12 meses"
+          legend={[
+            { label: 'Pagas', color: 'var(--despesa)' },
+            { label: 'Com pendentes', color: 'var(--ambar)', dashed: true },
+          ]}
+          empty={data && isEmptySeries(data.comparison12, ['expense', 'expensePending'])}
+        >
+          {data && <ExpenseTrendChart data={data.comparison12} />}
+        </ChartCard>
+      </section>
+
+      {/* Listas */}
+      <section className={styles.rowHalf}>
+        <article className={styles.card}>
           <div className={styles.cardHead}>
-            <h2>Receitas x despesas</h2>
+            <h2>Últimas movimentações</h2>
+            <Link to="/app/contas" className={styles.more}>
+              Ver contas <ArrowRight size={14} strokeWidth={1.8} />
+            </Link>
           </div>
-          <div className={styles.ghostChart} aria-hidden="true">
-            {[42, 58, 36, 64, 50, 72].map((h, i) => (
-              <span key={i} style={{ '--h': `${h}%`, '--i': i }} />
-            ))}
+          {lists.recent.length === 0 ? (
+            <p className={styles.listEmpty}>Nada se moveu ainda. As entradas e saídas aparecem aqui quando você paga ou recebe algo.</p>
+          ) : (
+            <ul className={styles.rows}>
+              {lists.recent.map((m) => (
+                <li key={m.id}>
+                  <span className={`${styles.ic} ${m.type === 'in' ? styles.in : styles.out}`}>
+                    {m.type === 'in' ? <ArrowDownLeft size={15} strokeWidth={2} /> : <ArrowUpRight size={15} strokeWidth={2} />}
+                  </span>
+                  <span className={styles.desc}>
+                    {m.description}
+                    <small>
+                      {m.account} · {formatDay(m.date)}
+                    </small>
+                  </span>
+                  <b className={`${m.type === 'in' ? styles.pos : ''} num`}>
+                    {m.type === 'in' ? '+' : '−'} {formatMoney(m.amount).replace('R$ ', '')}
+                  </b>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+
+        <article className={styles.card}>
+          <div className={styles.cardHead}>
+            <h2>Próximos vencimentos</h2>
+            <Link to="/app/lancamentos" className={styles.more}>
+              Lançamentos <ArrowRight size={14} strokeWidth={1.8} />
+            </Link>
           </div>
-          <p className={styles.hint}>Os gráficos do painel chegam na parte 3.</p>
+          {lists.upcoming.length === 0 ? (
+            <p className={styles.listEmpty}>Nenhuma conta pendente com vencimento. Tudo em dia.</p>
+          ) : (
+            <ul className={styles.rows}>
+              {lists.upcoming.map((t) => {
+                const [day, mon] = formatDay(t.dueDate).split(' ');
+                return (
+                  <li key={t.id}>
+                    <span className={styles.cal}>
+                      <b>{day}</b>
+                      <small>{mon}</small>
+                    </span>
+                    <span className={styles.desc}>
+                      {t.description}
+                      <small>{t.account}</small>
+                    </span>
+                    <StatusTag status={t.displayStatus} />
+                    <b className="num">{formatMoney(t.amount).replace('R$ ', '')}</b>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </article>
       </section>
     </div>

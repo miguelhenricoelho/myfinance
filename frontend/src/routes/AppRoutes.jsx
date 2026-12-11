@@ -1,19 +1,27 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { PrivateRoute, PublicOnlyRoute } from './PrivateRoute';
 import AppLayout from '../layouts/AppLayout/AppLayout';
 import { navigation } from '../layouts/AppLayout/navigation';
+import PageLoader from '../components/PageLoader/PageLoader';
 import Home from '../pages/home/Home';
 import Login from '../pages/login/Login';
 import Register from '../pages/register/Register';
-import Dashboard from '../pages/dashboard/Dashboard';
-import Accounts from '../pages/accounts/Accounts';
-import Transactions from '../pages/transactions/Transactions';
-import Categories from '../pages/categories/Categories';
-import Profile from '../pages/profile/Profile';
-import ComingSoon from '../pages/coming-soon/ComingSoon';
 import NotFound from '../pages/not-found/NotFound';
 
+// Telas internas carregadas sob demanda: quem só abre a página inicial
+// não baixa o código dos gráficos (RNF003)
+const Dashboard = lazy(() => import('../pages/dashboard/Dashboard'));
+const Accounts = lazy(() => import('../pages/accounts/Accounts'));
+const Transactions = lazy(() => import('../pages/transactions/Transactions'));
+const Categories = lazy(() => import('../pages/categories/Categories'));
+const Reports = lazy(() => import('../pages/reports/Reports'));
+const Profile = lazy(() => import('../pages/profile/Profile'));
+const ComingSoon = lazy(() => import('../pages/coming-soon/ComingSoon'));
+
 const upcoming = navigation.flatMap((group) => group.items).filter((item) => item.part);
+
+const page = (element) => <Suspense fallback={<PageLoader inline />}>{element}</Suspense>;
 
 export default function AppRoutes() {
   return (
@@ -28,13 +36,14 @@ export default function AppRoutes() {
       {/* RN005: tudo dentro de /app exige login */}
       <Route element={<PrivateRoute />}>
         <Route path="/app" element={<AppLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="contas" element={<Accounts />} />
-          <Route path="lancamentos" element={<Transactions />} />
-          <Route path="categorias" element={<Categories />} />
-          <Route path="perfil" element={<Profile />} />
+          <Route index element={page(<Dashboard />)} />
+          <Route path="contas" element={page(<Accounts />)} />
+          <Route path="lancamentos" element={page(<Transactions />)} />
+          <Route path="categorias" element={page(<Categories />)} />
+          <Route path="relatorios" element={page(<Reports />)} />
+          <Route path="perfil" element={page(<Profile />)} />
           {upcoming.map((item) => (
-            <Route key={item.to} path={item.to.replace('/app/', '')} element={<ComingSoon item={item} />} />
+            <Route key={item.to} path={item.to.replace('/app/', '')} element={page(<ComingSoon item={item} />)} />
           ))}
         </Route>
       </Route>

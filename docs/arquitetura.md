@@ -158,6 +158,34 @@ Todas as rotas, menos `/health` e as de `/auth/register` e `/auth/login`, exigem
 | PATCH | `/api/transactions/:id/cancel` | Cancelar (estorna se já foi efetivado) |
 | DELETE | `/api/transactions/:id` | Excluir; se já mexeu no saldo, cancela e estorna |
 
+### Dashboard
+
+Todos aceitam `month` e `year` (padrão: mês atual). Os de série aceitam `months` (quantos meses para trás).
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/dashboard/summary` | Saldo total, receitas e despesas do mês (realizado e previsto), resultado e contas vencidas |
+| GET | `/api/dashboard/monthly-comparison` | Receitas x despesas mês a mês (gráficos 1 e 4) |
+| GET | `/api/dashboard/expenses-by-category` | Despesas pagas do mês por categoria, com percentual (gráfico 2) |
+| GET | `/api/dashboard/cash-flow` | Saldo total no fim de cada mês (gráfico 3) |
+| GET | `/api/dashboard/recent-transactions` | Últimas movimentações |
+| GET | `/api/dashboard/upcoming` | Próximas contas a vencer, começando pelas vencidas |
+
+### Relatórios
+
+Todos aceitam `from`, `to`, `accountId` e `categoryId`, combinados (RN076).
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/reports/income` | Receitas: totais recebido e a receber, por categoria, por período, maiores e lista |
+| GET | `/api/reports/expenses` | Despesas: o mesmo, com as maiores despesas |
+| GET | `/api/reports/cash-flow` | Saldo inicial, entradas, saídas, saldo final e cada movimentação com o saldo acumulado |
+| GET | `/api/reports/export/csv?report=` | Baixa o relatório (`income`, `expenses` ou `cash-flow`) em CSV com os mesmos filtros (RN078) |
+
+O CSV sai no formato que o Excel em português abre direto: separador `;`, vírgula decimal, datas `dd/mm/aaaa` e acentos preservados (UTF-8 com BOM). Textos que começam com `=`, `+`, `-` ou `@` ganham um apóstrofo na frente, para a planilha não executar fórmulas vindas dos dados.
+
+**Datas usadas:** receitas e despesas são agrupadas pela data de competência (o mês a que pertencem). O fluxo de caixa e a evolução do saldo usam a data em que o dinheiro de fato se moveu.
+
 Filtros de `GET /api/transactions`: `type`, `status` (`pending`, `overdue`, `settled`, `paid`, `received`, `canceled`), `accountId`, `categoryId`, `from`, `to`, `q` (busca na descrição), `sort`, `order`, `page`, `limit`.
 
 A resposta traz `summary` com o realizado e o previsto do período filtrado (RN077) e o resultado (recebido − pago, RN010).

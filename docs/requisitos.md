@@ -78,8 +78,8 @@ Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a
 
 | Código | Regra | Onde é garantida | Parte | Status |
 |---|---|---|---|---|
-| RN008 | O dashboard mostra só dados do usuário autenticado | Todas as consultas usam `req.user.id` | 2 | ✅ |
-| RN009 | Indicadores consideram o mês e o ano selecionados | Filtro de período em `GET /transactions` (o painel envia o mês) | 2 | ✅ |
+| RN008 | O dashboard mostra só dados do usuário autenticado | `dashboard.service`: todas as consultas usam `req.user.id` | 2 | ✅ |
+| RN009 | Indicadores consideram o mês e o ano selecionados | `GET /dashboard/*?month=&year=` | 2 | ✅ |
 | RN010 | Resultado mensal = receitas recebidas − despesas pagas | `transactions.service` (resumo) | 2 | ✅ |
 | RN011 | Saldo total = saldos iniciais + movimentações efetivadas | `accounts.service` (soma das movimentações) | 2 | ✅ |
 | RN012 | Despesas pendentes não entram no saldo realizado | Saldo calculado só por `financial_movements` | 2 | ✅ |
@@ -195,10 +195,10 @@ Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN075 | Só dados do usuário autenticado | 3 | ⏳ |
-| RN076 | Filtros funcionam combinados | 3 | ✅ nos lançamentos |
-| RN077 | Diferenciar valores realizados de previstos | 3 | ✅ nos lançamentos |
-| RN078 | Exportação respeita os filtros selecionados | 3 | ⏳ |
+| RN075 | Só dados do usuário autenticado | 3 | ✅ |
+| RN076 | Filtros funcionam combinados | 3 | ✅ |
+| RN077 | Diferenciar valores realizados de previstos | 3 | ✅ |
+| RN078 | Exportação respeita os filtros selecionados | 3 | ✅ |
 
 ## 6. Requisitos não funcionais
 

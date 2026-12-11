@@ -1,0 +1,64 @@
+.stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 12px 18px 12px 12px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.4;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  animation: slide 380ms var(--ease-out);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.success .icon {
+  background: var(--receita);
+  color: #fff;
+}
+
+.error .icon {
+  background: var(--despesa);
+  color: #fff;
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@media (max-width: 560px) {
+  .stack {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    align-items: stretch;
+  }
+}

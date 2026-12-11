@@ -33,3 +33,7 @@
     opacity: 1;
   }
 }
+
+.inline {
+  min-height: 60vh;
+}

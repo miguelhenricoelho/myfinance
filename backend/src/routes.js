@@ -1,5 +1,11 @@
 const { Router } = require('express');
 const { sequelize } = require('./database');
+const { authenticate } = require('./middlewares/auth.middleware');
+const authRoutes = require('./modules/auth/auth.routes');
+const userRoutes = require('./modules/users/users.routes');
+const accountRoutes = require('./modules/accounts/accounts.routes');
+const categoryRoutes = require('./modules/categories/categories.routes');
+const transactionRoutes = require('./modules/transactions/transactions.routes');
 
 const router = Router();
 
@@ -19,6 +25,12 @@ router.get('/health', async (req, res) => {
   });
 });
 
-// Os módulos entram aqui a partir da Parte 2 (ex.: router.use('/accounts', accountRoutes))
+router.use('/auth', authRoutes);
+
+// RN005: daqui para baixo, tudo exige autenticação
+router.use('/users', authenticate, userRoutes);
+router.use('/accounts', authenticate, accountRoutes);
+router.use('/categories', authenticate, categoryRoutes);
+router.use('/transactions', authenticate, transactionRoutes);
 
 module.exports = router;

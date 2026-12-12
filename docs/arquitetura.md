@@ -171,6 +171,44 @@ Todos aceitam `month` e `year` (padrão: mês atual). Os de série aceitam `mont
 | GET | `/api/dashboard/recent-transactions` | Últimas movimentações |
 | GET | `/api/dashboard/upcoming` | Próximas contas a vencer, começando pelas vencidas |
 
+### Transferências
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/transfers` | Lista, com filtros `accountId`, `from`, `to`, `status` e paginação |
+| POST | `/api/transfers` | Cria: saída na origem e entrada no destino na mesma transação do banco (RN058–RN061) |
+| GET | `/api/transfers/:id` | Consulta uma transferência |
+| DELETE | `/api/transfers/:id` | Cancela: gera as duas movimentações de estorno, sem apagar o histórico |
+
+As movimentações de uma transferência têm `transfer_id` e não têm `transaction_id`, por isso não entram em receitas, despesas nem no resultado do mês (RN062). Elas mudam só o saldo das duas contas.
+
+### Metas
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/goals` | Lista com valor guardado, quanto falta, percentual e quanto guardar por mês até o prazo |
+| POST | `/api/goals` | Cria meta |
+| GET | `/api/goals/:id` | Consulta meta |
+| PUT | `/api/goals/:id` | Atualiza (também reativa uma meta arquivada) |
+| DELETE | `/api/goals/:id` | Arquiva |
+| POST | `/api/goals/:id/contributions` | Aporte ou retirada (a retirada não pode passar do valor guardado) |
+| GET | `/api/goals/:id/history` | Histórico de aportes e retiradas (RN068) |
+
+O status muda sozinho: ao chegar no valor desejado a meta vira `completed`, e uma retirada que deixa abaixo dele volta para `active` (RN067). O percentual para a barra é limitado a 100% (RN065).
+
+### Orçamentos
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/budgets` | Lista os orçamentos, do mais recente ao mais antigo, com totais (RN074) |
+| POST | `/api/budgets` | Cria o orçamento de um mês com os limites por categoria de despesa |
+| GET | `/api/budgets/:id` | Consulta |
+| PUT | `/api/budgets/:id` | Substitui os limites |
+| DELETE | `/api/budgets/:id` | Exclui o orçamento (os lançamentos não mudam) |
+| GET | `/api/budgets/:id/progress` | Gasto, disponível, percentual e estado de cada categoria |
+
+O realizado soma só despesas pagas com competência no mês (RN071). Cada categoria fica `ok`, `alert` a partir de 80% (RN072) ou `over` acima do limite (RN073). O dashboard mostra o orçamento do mês e as metas ativas.
+
 ### Relatórios
 
 Todos aceitam `from`, `to`, `accountId` e `categoryId`, combinados (RN076).

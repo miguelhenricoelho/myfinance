@@ -1,12 +1,15 @@
 const request = require('supertest');
 const app = require('../src/app');
-const { User, Account, Category, Transaction, FinancialMovement } = require('../src/database');
+const { User, Account, Category, Transaction, FinancialMovement, Transfer, FinancialGoal, Budget } = require('../src/database');
 
 const api = request(app);
 
 // Apaga os dados de teste sem mexer nas categorias padrão do seeder
 const cleanDatabase = async () => {
   await FinancialMovement.destroy({ where: {} });
+  await Transfer.destroy({ where: {} });
+  await FinancialGoal.destroy({ where: {} });
+  await Budget.destroy({ where: {} });
   await Transaction.destroy({ where: {} });
   await Account.destroy({ where: {} });
   await Category.destroy({ where: { isDefault: false } });

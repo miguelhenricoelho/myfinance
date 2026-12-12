@@ -89,3 +89,13 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}

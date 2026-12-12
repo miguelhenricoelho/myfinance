@@ -28,7 +28,7 @@ export const navigation = [
       { to: '/app/cartoes', label: 'Cartões', icon: CreditCard, part: 4, description: 'Faturas, limite disponível e compras parceladas.' },
       { to: '/app/metas', label: 'Metas', icon: Target, part: 4, description: 'Objetivos financeiros com aportes e progresso.' },
       { to: '/app/orcamentos', label: 'Orçamentos', icon: PiggyBank, part: 4, description: 'Limites por categoria com alerta ao chegar em 80%.' },
-      { to: '/app/relatorios', label: 'Relatórios', icon: BarChart3, part: 3, description: 'Receitas, despesas e fluxo de caixa com filtros e exportação.' },
+      { to: '/app/relatorios', label: 'Relatórios', icon: BarChart3 },
     ],
   },
 ];

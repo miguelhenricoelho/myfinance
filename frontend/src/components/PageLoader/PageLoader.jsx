@@ -1,8 +1,8 @@
 import styles from './PageLoader.module.css';
 
-export default function PageLoader() {
+export default function PageLoader({ inline = false }) {
   return (
-    <div className={styles.wrap} role="status" aria-live="polite">
+    <div className={`${styles.wrap} ${inline ? styles.inline : ''}`} role="status" aria-live="polite">
       <span className={styles.mark} aria-hidden="true">
         <span>m</span>
       </span>

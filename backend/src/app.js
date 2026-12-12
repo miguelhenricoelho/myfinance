@@ -17,6 +17,8 @@ app.use(
       if (!origin || corsOrigins.includes(origin)) return callback(null, true);
       return callback(null, false);
     },
+    // Deixa o frontend ler o nome do arquivo do CSV exportado
+    exposedHeaders: ['Content-Disposition'],
   }),
 );
 app.use(express.json({ limit: '100kb' }));

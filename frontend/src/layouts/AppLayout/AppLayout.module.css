@@ -249,3 +249,19 @@
     padding-top: 24px;
   }
 }
+
+@media print {
+  .shell {
+    display: block;
+  }
+
+  .sidebar,
+  .topbar,
+  .scrim {
+    display: none !important;
+  }
+
+  .main {
+    padding: 0;
+  }
+}

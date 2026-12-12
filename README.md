@@ -4,22 +4,13 @@
 
 Aplicação web full stack de gestão financeira pessoal: contas, receitas, despesas, cartões, metas e orçamentos, com dashboard e relatórios.
 
-## Stack
-
-| Camada | Tecnologias |
-|---|---|
-| Frontend | React + Vite, React Router, Axios, CSS Modules |
-| Backend | Node.js + Express, Sequelize, JWT, bcrypt, Zod |
-| Banco | PostgreSQL |
-| Testes | Jest + Supertest |
-
 ## Andamento
 
 | Parte | Branch | Conteúdo | Status |
 |---|---|---|---|
 | 1 | `dev-1` | Planejamento e modelagem, estrutura do projeto e protótipo navegável | ✅ Entregue |
 | 2 | `dev-2` | Autenticação com JWT, contas, categorias, receitas, despesas, pagamentos e perfil | ✅ Entregue |
-| 3 | `dev-3` | Dashboard com gráficos e relatórios com exportação | ⏳ |
+| 3 | `dev-3` | Dashboard com gráficos e relatórios com exportação CSV e impressão em PDF | ✅ Entregue |
 | 4 | `dev-4` | Transferências, metas, orçamentos, testes e publicação | ⏳ |
 
 ## Documentação

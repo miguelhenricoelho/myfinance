@@ -69,3 +69,18 @@ export const monthLabel = (date) => {
   const text = date.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(' de ', ' ');
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
+
+const compact = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
+
+/** 12480 -> "12,5 mil" (eixos dos gráficos) */
+export const formatCompact = (value) => compact.format(value);
+
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+/** "2026-12" -> "dez" | "2026-12-05" -> "05/12" */
+export const formatPeriodKey = (key, { withYear = false } = {}) => {
+  if (!key) return '';
+  const [y, m, d] = key.split('-');
+  if (d) return `${d}/${m}`;
+  return withYear ? `${MONTHS[Number(m) - 1]} ${y.slice(2)}` : MONTHS[Number(m) - 1];
+};

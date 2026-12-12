@@ -1,0 +1,324 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1240px;
+  animation: enter 500ms var(--ease-out) both;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 14px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+  animation: enter 500ms var(--ease-out) calc(var(--i) * 60ms) both;
+}
+
+.off {
+  opacity: 0.7;
+}
+
+.top {
+  display: flex;
+  gap: 16px;
+}
+
+.ringWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--papel-2);
+  stroke-width: 7;
+}
+
+.ringBar {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--offset);
+  animation: fill 1.2s var(--ease-out) 200ms both;
+}
+
+.percent {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+.title h3 {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.title p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--tinta-3);
+  line-height: 1.4;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.amounts {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.amounts > span:last-child {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.meta {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 16px -8px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--linha);
+}
+
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-2);
+  transition: background-color var(--dur), color var(--dur);
+}
+
+.actions button:hover:not(:disabled) {
+  background: var(--papel-2);
+  color: var(--tinta);
+}
+
+.actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.actions .primary {
+  color: var(--receita);
+}
+
+.actions .primary:hover:not(:disabled) {
+  background: var(--receita-tint);
+  color: var(--receita);
+}
+
+.actions .iconBtn {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
+.actions .iconBtn:first-of-type {
+  margin-left: auto;
+}
+
+.actions .danger:hover {
+  background: var(--despesa-tint) !important;
+  color: var(--despesa) !important;
+}
+
+.sectionTitle {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+/* Formulários */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formError {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--despesa-tint);
+  color: var(--despesa);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fieldset {
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--cartao),
+    0 0 0 4px var(--tinta);
+}
+
+/* Histórico */
+.historyEmpty {
+  padding: 20px 0;
+  color: var(--tinta-3);
+  text-align: center;
+}
+
+.history {
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.history li:last-child {
+  border: 0;
+}
+
+.hIc {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.in {
+  background: var(--receita-tint);
+  color: var(--receita);
+}
+
+.out {
+  background: var(--despesa-tint);
+  color: var(--despesa);
+}
+
+.hDesc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hDesc small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.history b {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pos {
+  color: var(--receita);
+}
+
+@keyframes fill {
+  from {
+    stroke-dashoffset: var(--full);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

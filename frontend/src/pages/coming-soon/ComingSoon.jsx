@@ -11,7 +11,7 @@ export default function ComingSoon({ item }) {
         <span className={styles.icon}>
           <Icon size={26} strokeWidth={1.5} />
         </span>
-        <p className={styles.eyebrow}>Chega na parte {part}</p>
+        <p className={styles.eyebrow}>{typeof part === 'number' ? `Chega na parte ${part}` : 'Em uma próxima versão'}</p>
         <h1 className={styles.title}>{label}</h1>
         <p className={styles.text}>{description}</p>
         <Button to="/app" variant="secondary" icon={ArrowLeft}>

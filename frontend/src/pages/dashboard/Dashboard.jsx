@@ -234,6 +234,86 @@ export default function Dashboard() {
         </ChartCard>
       </section>
 
+      {/* Orçamento e metas */}
+      {summary && (summary.budget || summary.goals.length > 0) && (
+        <section className={styles.rowHalf}>
+          <article className={styles.card}>
+            <div className={styles.cardHead}>
+              <h2>Orçamento do mês</h2>
+              <Link to="/app/orcamentos" className={styles.more}>
+                Orçamentos <ArrowRight size={14} strokeWidth={1.8} />
+              </Link>
+            </div>
+            {!summary.budget ? (
+              <p className={styles.listEmpty}>
+                Nenhum orçamento para este mês. <Link to="/app/orcamentos">Definir limites</Link>
+              </p>
+            ) : (
+              <>
+                <div className={styles.budgetTotal}>
+                  <span className="num">
+                    {formatMoney(summary.budget.totals.spent)} de {formatMoney(summary.budget.totals.limit)}
+                  </span>
+                  <b className={`num ${styles[`state_${summary.budget.totals.state}`]}`}>{String(summary.budget.totals.percent).replace('.', ',')}%</b>
+                </div>
+                <div className={`${styles.budgetBar} ${styles[`state_${summary.budget.totals.state}`]}`} aria-hidden="true">
+                  <i style={{ width: `${Math.min(summary.budget.totals.percent, 100)}%` }} />
+                </div>
+                {summary.budget.alerts.length === 0 ? (
+                  <p className={styles.budgetOk}>
+                    <Check size={15} strokeWidth={2.4} /> Todas as categorias abaixo de 80% do limite.
+                  </p>
+                ) : (
+                  <ul className={styles.rows}>
+                    {summary.budget.alerts.slice(0, 4).map((a) => (
+                      <li key={a.categoryId}>
+                        <AlertTriangle size={16} strokeWidth={1.8} className={styles[`state_${a.state}`]} />
+                        <span className={styles.desc}>
+                          {a.name}
+                          <small>{a.state === 'over' ? 'Limite estourado' : 'Passou de 80% do limite'}</small>
+                        </span>
+                        <b className={`num ${styles[`state_${a.state}`]}`}>{String(a.percent).replace('.', ',')}%</b>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </article>
+
+          <article className={styles.card}>
+            <div className={styles.cardHead}>
+              <h2>Metas em andamento</h2>
+              <Link to="/app/metas" className={styles.more}>
+                Metas <ArrowRight size={14} strokeWidth={1.8} />
+              </Link>
+            </div>
+            {summary.goals.length === 0 ? (
+              <p className={styles.listEmpty}>
+                Nenhuma meta ativa. <Link to="/app/metas">Criar uma meta</Link>
+              </p>
+            ) : (
+              <ul className={styles.goals}>
+                {summary.goals.map((g) => (
+                  <li key={g.id}>
+                    <div className={styles.goalLine}>
+                      <span>{g.name}</span>
+                      <b className="num">{Math.round(g.progressDisplay)}%</b>
+                    </div>
+                    <div className={styles.goalBar} aria-hidden="true">
+                      <i style={{ width: `${g.progressDisplay}%`, background: g.color }} />
+                    </div>
+                    <small className="num">
+                      {formatMoney(g.savedAmount)} de {formatMoney(g.targetAmount)}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        </section>
+      )}
+
       {/* Listas */}
       <section className={styles.rowHalf}>
         <article className={styles.card}>

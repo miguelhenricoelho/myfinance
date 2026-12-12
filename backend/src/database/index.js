@@ -12,6 +12,9 @@ const models = {
   Category: require('../modules/categories/categories.model')(sequelize),
   Transaction: require('../modules/transactions/transactions.model')(sequelize),
   FinancialMovement: require('../modules/movements/movements.model')(sequelize),
+  Transfer: require('../modules/transfers/transfers.model')(sequelize),
+  ...require('../modules/goals/goals.model')(sequelize),
+  ...require('../modules/budgets/budgets.model')(sequelize),
 };
 
 Object.values(models).forEach((model) => model.associate?.(models));

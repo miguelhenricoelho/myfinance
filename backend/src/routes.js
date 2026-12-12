@@ -8,6 +8,9 @@ const categoryRoutes = require('./modules/categories/categories.routes');
 const transactionRoutes = require('./modules/transactions/transactions.routes');
 const dashboardRoutes = require('./modules/dashboard/dashboard.routes');
 const reportRoutes = require('./modules/reports/reports.routes');
+const transferRoutes = require('./modules/transfers/transfers.routes');
+const goalRoutes = require('./modules/goals/goals.routes');
+const budgetRoutes = require('./modules/budgets/budgets.routes');
 
 const router = Router();
 
@@ -36,5 +39,8 @@ router.use('/categories', authenticate, categoryRoutes);
 router.use('/transactions', authenticate, transactionRoutes);
 router.use('/dashboard', authenticate, dashboardRoutes);
 router.use('/reports', authenticate, reportRoutes);
+router.use('/transfers', authenticate, transferRoutes);
+router.use('/goals', authenticate, goalRoutes);
+router.use('/budgets', authenticate, budgetRoutes);
 
 module.exports = router;

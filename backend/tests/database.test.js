@@ -1,17 +1,9 @@
 const request = require('supertest');
 const app = require('../src/app');
 const { sequelize, User, Account, Category, Transaction, FinancialMovement } = require('../src/database');
+const { cleanDatabase } = require('./helpers');
 
 const today = () => new Date().toISOString().slice(0, 10);
-
-// Apaga os dados de teste sem mexer nas categorias padrão do seeder
-const cleanDatabase = async () => {
-  await FinancialMovement.destroy({ where: {} });
-  await Transaction.destroy({ where: {} });
-  await Account.destroy({ where: {} });
-  await Category.destroy({ where: { isDefault: false } });
-  await User.destroy({ where: {} });
-};
 
 const createUser = (data = {}) =>
   User.create({ name: 'Miguel Coelho', email: 'miguel@exemplo.com', passwordHash: 'hash-de-exemplo', ...data });

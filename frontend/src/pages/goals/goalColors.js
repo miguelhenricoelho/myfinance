@@ -1,0 +1,1 @@
+export const GOAL_COLORS = ['#1F5A45', '#3F7D5C', '#2E7A72', '#2F5D7A', '#4E5A8A', '#7A4E8A', '#A23B4B', '#B5532F', '#B8862A', '#5E6B3A'];

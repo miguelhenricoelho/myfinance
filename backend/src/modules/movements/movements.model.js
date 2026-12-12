@@ -5,6 +5,7 @@ class FinancialMovement extends Model {
     FinancialMovement.belongsTo(models.User, { foreignKey: 'userId', as: 'user' });
     FinancialMovement.belongsTo(models.Account, { foreignKey: 'accountId', as: 'account' });
     FinancialMovement.belongsTo(models.Transaction, { foreignKey: 'transactionId', as: 'transaction' });
+    FinancialMovement.belongsTo(models.Transfer, { foreignKey: 'transferId', as: 'transfer' });
   }
 }
 

@@ -60,7 +60,7 @@ Cada regra é garantida **no backend**, em uma ou mais camadas:
 
 No código, cada ponto que aplica uma regra leva o código dela em um comentário (ex.: `// RN036`).
 
-Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a parte indicada
+Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a parte indicada · — fica para uma próxima versão
 
 ### 5.1 Autenticação e usuários
 
@@ -92,7 +92,7 @@ Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a
 | RN014 | Saldo inicial informado no cadastro | Banco + validação | 2 | ✅ |
 | RN015 | Saldo atual = saldo inicial + movimentações efetivadas | `accounts.service` (SQL do saldo) | 2 | ✅ |
 | RN016 | Conta com movimentações é desativada, não excluída | Banco (FK `RESTRICT`) + service | 2 | ✅ |
-| RN017 | Transferência é operação própria, sem gerar receita ou despesa | Service de transferências | 4 | ⏳ |
+| RN017 | Transferência é operação própria, sem gerar receita ou despesa | `transfers.service` (movimentações com `transfer_id`, fora dos relatórios) | 4 | ✅ |
 
 ### 5.4 Categorias
 
@@ -133,63 +133,65 @@ Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a
 
 ### 5.7 Despesas recorrentes
 
+Despesas recorrentes, cartões de crédito e compras parceladas são diferenciais do briefing (seção 14) e ficaram para uma próxima versão. A modelagem delas já está no DER.
+
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN040 | Lançamentos gerados conforme a frequência | 4 | ⏳ |
-| RN041 | Uma ocorrência não é gerada duas vezes no mesmo período | 4 | ⏳ |
-| RN042 | Data final opcional | 4 | ⏳ |
-| RN043 | Pausar sem perder o histórico | 4 | ⏳ |
-| RN044 | Alteração escolhe entre próximas ocorrências ou também as futuras não pagas | 4 | ⏳ |
+| RN040 | Lançamentos gerados conforme a frequência | Próxima versão | — |
+| RN041 | Uma ocorrência não é gerada duas vezes no mesmo período | Próxima versão | — |
+| RN042 | Data final opcional | Próxima versão | — |
+| RN043 | Pausar sem perder o histórico | Próxima versão | — |
+| RN044 | Alteração escolhe entre próximas ocorrências ou também as futuras não pagas | Próxima versão | — |
 
 ### 5.8 Cartões de crédito e compras parceladas
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN045 | Limite total maior que zero | 4 | ⏳ |
-| RN046 | Dias de fechamento e vencimento válidos no mês | 4 | ⏳ |
-| RN047 | Compras agrupadas em faturas pela data de fechamento | 4 | ⏳ |
-| RN048 | Compra após o fechamento vai para a próxima fatura | 4 | ⏳ |
-| RN049 | Limite disponível = limite total − valores comprometidos | 4 | ⏳ |
-| RN050 | Pagar a fatura gera saída na conta escolhida | 4 | ⏳ |
-| RN051 | Pagar a fatura não conta cada compra de novo como despesa | 4 | ⏳ |
-| RN052 | Valor total da compra maior que zero | 4 | ⏳ |
-| RN053 | Quantidade de parcelas é inteiro positivo | 4 | ⏳ |
-| RN054 | Soma das parcelas igual ao total, com arredondamento em centavos | 4 | ⏳ |
-| RN055 | Cada parcela vai para a fatura correspondente | 4 | ⏳ |
-| RN056 | Consultar todas as parcelas de uma compra | 4 | ⏳ |
-| RN057 | Cancelar a compra atualiza parcelas e limite, respeitando faturas pagas | 4 | ⏳ |
+| RN045 | Limite total maior que zero | Próxima versão | — |
+| RN046 | Dias de fechamento e vencimento válidos no mês | Próxima versão | — |
+| RN047 | Compras agrupadas em faturas pela data de fechamento | Próxima versão | — |
+| RN048 | Compra após o fechamento vai para a próxima fatura | Próxima versão | — |
+| RN049 | Limite disponível = limite total − valores comprometidos | Próxima versão | — |
+| RN050 | Pagar a fatura gera saída na conta escolhida | Próxima versão | — |
+| RN051 | Pagar a fatura não conta cada compra de novo como despesa | Próxima versão | — |
+| RN052 | Valor total da compra maior que zero | Próxima versão | — |
+| RN053 | Quantidade de parcelas é inteiro positivo | Próxima versão | — |
+| RN054 | Soma das parcelas igual ao total, com arredondamento em centavos | Próxima versão | — |
+| RN055 | Cada parcela vai para a fatura correspondente | Próxima versão | — |
+| RN056 | Consultar todas as parcelas de uma compra | Próxima versão | — |
+| RN057 | Cancelar a compra atualiza parcelas e limite, respeitando faturas pagas | Próxima versão | — |
 
 ### 5.9 Transferências
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN058 | Conta de origem diferente da de destino | 4 | ⏳ |
-| RN059 | Valor maior que zero | 4 | ⏳ |
-| RN060 | Gera saída na origem e entrada no destino | 4 | ⏳ |
-| RN061 | As duas movimentações em uma única transação do banco | 4 | ⏳ |
-| RN062 | Não conta como receita nem despesa nos relatórios | 4 | ⏳ |
+| RN058 | Conta de origem diferente da de destino | 4 | ✅ |
+| RN059 | Valor maior que zero | 4 | ✅ |
+| RN060 | Gera saída na origem e entrada no destino | 4 | ✅ |
+| RN061 | As duas movimentações em uma única transação do banco | 4 | ✅ |
+| RN062 | Não conta como receita nem despesa nos relatórios | 4 | ✅ |
 
 ### 5.10 Metas financeiras
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN063 | Valor desejado maior que zero | 4 | ⏳ |
-| RN064 | Progresso calculado automaticamente | 4 | ⏳ |
-| RN065 | Percentual visual limitado a 100% | 4 | ⏳ |
-| RN066 | Aportes e retiradas vinculados à meta | 4 | ⏳ |
-| RN067 | Meta atingida passa para "concluída" | 4 | ⏳ |
-| RN068 | Aportes e retiradas com histórico próprio | 4 | ⏳ |
+| RN063 | Valor desejado maior que zero | 4 | ✅ |
+| RN064 | Progresso calculado automaticamente | 4 | ✅ |
+| RN065 | Percentual visual limitado a 100% | 4 | ✅ |
+| RN066 | Aportes e retiradas vinculados à meta | 4 | ✅ |
+| RN067 | Meta atingida passa para "concluída" | 4 | ✅ |
+| RN068 | Aportes e retiradas com histórico próprio | 4 | ✅ |
 
 ### 5.11 Orçamento mensal
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN069 | Orçamento vinculado a mês e ano | 4 | ⏳ |
-| RN070 | Cada categoria com limite definido pelo usuário | 4 | ⏳ |
-| RN071 | Só despesas pagas entram no realizado | 4 | ⏳ |
-| RN072 | Alerta ao atingir 80% do limite | 4 | ⏳ |
-| RN073 | Indicação quando o limite é ultrapassado | 4 | ⏳ |
-| RN074 | Histórico para comparar meses | 4 | ⏳ |
+| RN069 | Orçamento vinculado a mês e ano | 4 | ✅ |
+| RN070 | Cada categoria com limite definido pelo usuário | 4 | ✅ |
+| RN071 | Só despesas pagas entram no realizado | 4 | ✅ |
+| RN072 | Alerta ao atingir 80% do limite | 4 | ✅ |
+| RN073 | Indicação quando o limite é ultrapassado | 4 | ✅ |
+| RN074 | Histórico para comparar meses | 4 | ✅ |
 
 ### 5.12 Relatórios
 

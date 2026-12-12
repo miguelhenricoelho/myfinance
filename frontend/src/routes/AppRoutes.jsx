@@ -17,6 +17,9 @@ const Transactions = lazy(() => import('../pages/transactions/Transactions'));
 const Categories = lazy(() => import('../pages/categories/Categories'));
 const Reports = lazy(() => import('../pages/reports/Reports'));
 const Profile = lazy(() => import('../pages/profile/Profile'));
+const Transfers = lazy(() => import('../pages/transfers/Transfers'));
+const Goals = lazy(() => import('../pages/goals/Goals'));
+const Budgets = lazy(() => import('../pages/budgets/Budgets'));
 const ComingSoon = lazy(() => import('../pages/coming-soon/ComingSoon'));
 
 const upcoming = navigation.flatMap((group) => group.items).filter((item) => item.part);
@@ -41,6 +44,9 @@ export default function AppRoutes() {
           <Route path="lancamentos" element={page(<Transactions />)} />
           <Route path="categorias" element={page(<Categories />)} />
           <Route path="relatorios" element={page(<Reports />)} />
+          <Route path="transferencias" element={page(<Transfers />)} />
+          <Route path="metas" element={page(<Goals />)} />
+          <Route path="orcamentos" element={page(<Budgets />)} />
           <Route path="perfil" element={page(<Profile />)} />
           {upcoming.map((item) => (
             <Route key={item.to} path={item.to.replace('/app/', '')} element={page(<ComingSoon item={item} />)} />

@@ -1,5 +1,5 @@
 const { Op, fn, col, where: sqlWhere } = require('sequelize');
-const { Category, Transaction } = require('../../database');
+const { Category, Transaction, BudgetCategory } = require('../../database');
 const AppError = require('../../utils/AppError');
 
 const serialize = (category, usage = 0) => ({
@@ -89,11 +89,14 @@ const update = async (userId, id, data) => {
  */
 const remove = async (userId, id) => {
   const category = await findEditable(userId, id);
-  const usage = await Transaction.count({ where: { categoryId: id } });
+  const [usage, inBudgets] = await Promise.all([
+    Transaction.count({ where: { categoryId: id } }),
+    BudgetCategory.count({ where: { categoryId: id } }),
+  ]);
 
-  if (usage > 0) {
+  if (usage + inBudgets > 0) {
     await category.update({ status: 'inactive' });
-    return { action: 'deactivated', message: 'A categoria tem lançamentos, então foi desativada em vez de excluída.' };
+    return { action: 'deactivated', message: 'A categoria está em uso, então foi desativada em vez de excluída.' };
   }
 
   await category.destroy();

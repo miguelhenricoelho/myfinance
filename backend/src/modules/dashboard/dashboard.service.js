@@ -4,6 +4,8 @@ const { toCents, centsToNumber } = require('../../utils/money');
 const { today, monthRange } = require('../../utils/dates');
 const accountsService = require('../accounts/accounts.service');
 const transactionsService = require('../transactions/transactions.service');
+const budgetsService = require('../budgets/budgets.service');
+const goalsService = require('../goals/goals.service');
 
 const money = (value) => centsToNumber(toCents(value));
 
@@ -23,7 +25,7 @@ const lastMonths = (year, month, count) =>
 const summary = async (userId, { month, year }) => {
   const [from, to] = monthRange(year, month);
 
-  const [accounts, period, overdue] = await Promise.all([
+  const [accounts, period, overdue, budget, goals] = await Promise.all([
     accountsService.list(userId, { status: 'active' }),
     transactionsService.summarize(transactionsService.buildWhere(userId, { from, to })),
     Transaction.findAll({
@@ -34,6 +36,8 @@ const summary = async (userId, { month, year }) => {
       where: { userId, type: 'expense', status: 'pending', dueDate: { [Op.lt]: today() } },
       raw: true,
     }),
+    budgetsService.forMonth(userId, month, year),
+    goalsService.list(userId, { status: 'active' }),
   ]);
 
   return {
@@ -45,6 +49,11 @@ const summary = async (userId, { month, year }) => {
     result: period.result, // RN010
     transactions: period.count,
     overdue: { count: Number(overdue[0].count), total: money(overdue[0].total || 0) },
+    // Alertas de orçamento (RN072, RN073) e metas em andamento (seção 4.2)
+    budget: budget
+      ? { id: budget.id, totals: budget.totals, alerts: budget.items.filter((i) => i.state !== 'ok') }
+      : null,
+    goals: goals.slice(0, 4),
   };
 };
 

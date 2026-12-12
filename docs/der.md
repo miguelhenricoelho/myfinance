@@ -108,9 +108,9 @@ erDiagram
 - **IDs em UUID.** Não dá para adivinhar o ID de um registro de outro usuário trocando um número na URL.
 - **Movimentações não são editadas.** Um cancelamento gera uma movimentação de sentido oposto. Isso preserva o histórico completo.
 
-## Modelo completo (Partes 2 e 3)
+## Planejamento (Parte 4) e próxima versão
 
-As tabelas abaixo entram nas próximas partes, seguindo a seção 6 do briefing.
+Transferências, metas e orçamentos foram criados na Parte 4. Recorrências, cartões, compras, faturas e parcelas seguem modelados para uma próxima versão.
 
 ```mermaid
 erDiagram
@@ -132,3 +132,10 @@ erDiagram
     budgets ||--|{ budget_categories : "define limite"
     categories ||--o{ budget_categories : "limitada por"
 ```
+
+### Constraints da Parte 4
+
+- `transfers`: `amount > 0` e `source_account_id <> destination_account_id` (RN058, RN059).
+- `financial_movements`: índice único `(transfer_id, account_id, type)`, para uma transferência nunca mexer duas vezes na mesma conta.
+- `financial_goals`: `target_amount > 0`; `goal_contributions`: `amount > 0` e tipo `deposit` ou `withdrawal`.
+- `budgets`: `month` entre 1 e 12 e um único orçamento por usuário, ano e mês; `budget_categories`: `limit_amount > 0` e uma linha por categoria em cada orçamento.

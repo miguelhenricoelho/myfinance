@@ -1,0 +1,132 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: 100dvh;
+}
+
+.formSide {
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(24px, 5vw, 72px);
+}
+
+.header {
+  padding-bottom: 24px;
+}
+
+.formWrap {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 32px 0;
+  animation: rise 700ms var(--ease-out) both;
+}
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 4.4vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.title em {
+  color: var(--cedula-2);
+}
+
+.subtitle {
+  margin-top: 14px;
+  color: var(--tinta-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.footer {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linha);
+  font-size: 14.5px;
+  color: var(--tinta-2);
+  text-align: center;
+}
+
+.footer a {
+  color: var(--cedula-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur);
+}
+
+.footer a:hover {
+  text-decoration-color: currentColor;
+}
+
+.legal {
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tinta-3);
+  text-align: center;
+}
+
+/* Lado ilustrado */
+.artSide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(159, 209, 179, 0.16), transparent 60%),
+    var(--cedula);
+  color: var(--sobre-cedula);
+  overflow: hidden;
+}
+
+/* Pautas de caderno */
+.lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 47px,
+    rgba(243, 239, 230, 0.06) 47px,
+    rgba(243, 239, 230, 0.06) 48px
+  );
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .artSide {
+    display: none;
+  }
+}

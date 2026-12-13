@@ -1,0 +1,13 @@
+.message {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+.danger {
+  background: var(--despesa);
+}
+
+.danger:hover:not(:disabled) {
+  background: #9c4526;
+}

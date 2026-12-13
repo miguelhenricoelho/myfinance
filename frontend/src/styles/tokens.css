@@ -1,0 +1,71 @@
+/* Design tokens do MyFinance: "caderno de contas" */
+:root {
+  /* Superfícies */
+  --papel: #f3efe6;
+  --papel-2: #eae4d7;
+  --cartao: #fbf9f4;
+  --linha: #ddd6c7;
+  --linha-forte: #c9c0ad;
+
+  /* Texto */
+  --tinta: #1a1917;
+  --tinta-2: #5e5a52;
+  --tinta-3: #8e887c;
+
+  /* Marca */
+  --cedula: #0e3b2e;
+  --cedula-2: #1f5a45;
+  --cedula-tint: #dce7df;
+  --sobre-cedula: #f3efe6;
+
+  /* Semântica */
+  --receita: #3f7d5c;
+  --receita-tint: #e1ece3;
+  --despesa: #b5532f;
+  --despesa-tint: #f3e0d6;
+  --ambar: #b8862a;
+  --ambar-tint: #f3e7cc;
+
+  /* Tipografia */
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Geist Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Forma */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+
+  /* Sombra */
+  --sombra-1: 0 1px 0 rgba(26, 25, 23, 0.04), 0 1px 3px rgba(26, 25, 23, 0.04);
+  --sombra-2: 0 2px 4px rgba(26, 25, 23, 0.04), 0 18px 40px -18px rgba(14, 59, 46, 0.28);
+
+  color-scheme: light;
+}
+
+/* Tema escuro pronto para a Parte 3 */
+[data-theme='dark'] {
+  --papel: #121311;
+  --papel-2: #0c0d0b;
+  --cartao: #1a1b18;
+  --linha: #2b2c27;
+  --linha-forte: #3a3b35;
+  --tinta: #ece7dc;
+  --tinta-2: #a9a397;
+  --tinta-3: #75705f;
+  --cedula: #0b2a21;
+  --cedula-2: #9fd1b3;
+  --cedula-tint: #1c2e26;
+  --receita: #7dbb96;
+  --receita-tint: #1b2b22;
+  --despesa: #e08a66;
+  --despesa-tint: #33221a;
+  --ambar: #d9ae5a;
+  --ambar-tint: #2e2717;
+  color-scheme: dark;
+}

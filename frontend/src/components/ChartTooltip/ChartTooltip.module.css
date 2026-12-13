@@ -1,0 +1,46 @@
+.tip {
+  min-width: 180px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: var(--papel);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5);
+}
+
+.label {
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.tip ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+
+.tip li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.tip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.tip span {
+  flex: 1;
+  color: rgba(243, 239, 230, 0.7);
+}
+
+.tip b {
+  font-family: var(--mono);
+  font-weight: 500;
+}

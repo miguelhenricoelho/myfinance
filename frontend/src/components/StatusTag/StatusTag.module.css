@@ -1,0 +1,38 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: var(--papel-2);
+  color: var(--tinta-2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.paid,
+.received,
+.active {
+  background: var(--receita-tint);
+  color: var(--receita);
+}
+
+.pending {
+  background: var(--ambar-tint);
+  color: var(--ambar);
+}
+
+.overdue {
+  background: var(--despesa-tint);
+  color: var(--despesa);
+}
+
+.canceled {
+  text-decoration: line-through;
+}
+
+.default {
+  background: var(--cedula-tint);
+  color: var(--cedula-2);
+}

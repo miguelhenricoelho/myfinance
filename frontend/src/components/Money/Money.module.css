@@ -1,0 +1,44 @@
+.money {
+  font-family: var(--serif);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.money small {
+  font-size: 0.52em;
+  color: var(--tinta-3);
+}
+
+.sm {
+  font-size: 26px;
+}
+
+.md {
+  font-size: 38px;
+}
+
+.lg {
+  font-size: clamp(48px, 4.6vw, 62px);
+  letter-spacing: -0.03em;
+}
+
+.receita {
+  color: var(--receita);
+}
+
+.despesa {
+  color: var(--despesa);
+}
+
+.muted {
+  color: var(--tinta-3);
+}
+
+.light {
+  color: var(--sobre-cedula);
+}
+
+.light small {
+  color: rgba(243, 239, 230, 0.55);
+}

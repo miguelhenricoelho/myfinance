@@ -1,0 +1,274 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1240px;
+  animation: enter 500ms var(--ease-out) both;
+}
+
+.k {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 28px;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(159, 209, 179, 0.14), transparent 60%),
+    var(--cedula);
+  color: var(--sobre-cedula);
+}
+
+.total .k {
+  color: rgba(243, 239, 230, 0.6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 14px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+  animation: enter 500ms var(--ease-out) calc(var(--i) * 60ms) both;
+  transition:
+    border-color var(--dur),
+    box-shadow 400ms var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--linha-forte);
+  box-shadow: var(--sombra-1);
+}
+
+.cardOff {
+  opacity: 0.72;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.typeIc {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cedula-tint);
+  color: var(--cedula-2);
+}
+
+.cardName {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardName h3 {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardName span {
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.initial {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--tinta-3);
+}
+
+.initial b,
+.mono {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.cardActions {
+  display: flex;
+  gap: 2px;
+  margin: 18px -8px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--linha);
+}
+
+.cardActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-2);
+  transition: background-color var(--dur), color var(--dur);
+}
+
+.cardActions button:hover {
+  background: var(--papel-2);
+  color: var(--tinta);
+}
+
+.cardActions .danger {
+  margin-left: auto;
+}
+
+.cardActions .danger:hover {
+  background: var(--despesa-tint);
+  color: var(--despesa);
+}
+
+.sectionTitle {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+/* Formulário */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formError {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--despesa-tint);
+  color: var(--despesa);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Histórico */
+.historyHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.historyHead > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historyHead > div:last-child {
+  align-items: flex-end;
+}
+
+.historyEmpty {
+  padding: 28px 0 8px;
+  color: var(--tinta-3);
+  font-size: 14.5px;
+  text-align: center;
+}
+
+.history {
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.history li:last-child {
+  border: 0;
+}
+
+.hIc {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.in {
+  background: var(--receita-tint);
+  color: var(--receita);
+}
+
+.out {
+  background: var(--despesa-tint);
+  color: var(--despesa);
+}
+
+.hDesc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hDesc small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.history b {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pos {
+  color: var(--receita);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

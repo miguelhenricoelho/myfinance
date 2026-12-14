@@ -50,6 +50,79 @@
   }
 }
 
+/* Preferências ocupa a largura toda, abaixo dos dois cartões */
+.prefs {
+  grid-column: 1 / -1;
+  gap: 0;
+}
+
+.prefs h2 {
+  margin-bottom: 6px;
+}
+
+.pref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 0;
+}
+
+.pref + .pref {
+  border-top: 1px solid var(--linha);
+}
+
+.prefText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prefText strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.prefText span {
+  font-size: 13.5px;
+  color: var(--tinta-3);
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--linha-forte);
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cartao);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--receita);
+}
+
+.switch[aria-checked='true'] i {
+  transform: translateX(20px);
+}
+
+.switch:disabled {
+  opacity: 0.6;
+}
+
 @media (max-width: 860px) {
   .grid,
   .row {

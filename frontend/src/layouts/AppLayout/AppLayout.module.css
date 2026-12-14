@@ -35,6 +35,58 @@
   gap: 18px;
 }
 
+/* Busca rápida (Ctrl + K) */
+.searchBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0 10px 0 12px;
+  height: 40px;
+  border: 1px solid rgba(243, 239, 230, 0.12);
+  border-radius: 11px;
+  background: rgba(243, 239, 230, 0.05);
+  color: rgba(243, 239, 230, 0.62);
+  font-size: 14px;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.searchBtn:hover {
+  background: rgba(243, 239, 230, 0.1);
+  color: var(--sobre-cedula);
+}
+
+.searchBtn span {
+  flex: 1;
+  text-align: left;
+}
+
+.searchBtn kbd {
+  padding: 2px 6px;
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: rgba(243, 239, 230, 0.55);
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 18px 6px 0 10px;
+  font-size: 13px;
+  color: rgba(243, 239, 230, 0.55);
+}
+
+.topActions {
+  display: flex;
+  gap: 8px;
+}
+
 .group {
   display: flex;
   flex-direction: column;
@@ -89,7 +141,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-top: auto;
+  margin-top: 12px;
   padding: 16px 6px 0 8px;
   border-top: 1px solid rgba(243, 239, 230, 0.12);
 }

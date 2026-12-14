@@ -18,7 +18,8 @@
   color: var(--receita);
 }
 
-.pending {
+.pending,
+.closed {
   background: var(--ambar-tint);
   color: var(--ambar);
 }
@@ -35,4 +36,15 @@
 .default {
   background: var(--cedula-tint);
   color: var(--cedula-2);
+}
+
+.open {
+  background: var(--cedula-tint);
+  color: var(--cedula-2);
+}
+
+.paused,
+.ended {
+  background: var(--papel-2);
+  color: var(--tinta-3);
 }

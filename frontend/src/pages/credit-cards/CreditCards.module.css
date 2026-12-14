@@ -1,0 +1,728 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1240px;
+  animation: enter 500ms var(--ease-out) both;
+}
+
+/* ---------- O cartão desenhado ---------- */
+
+.face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 1.586;
+  padding: 22px 24px 20px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, white 22%, transparent), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, black 28%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--card), color-mix(in srgb, var(--card) 72%, black));
+  color: var(--ink);
+  text-align: left;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 25%, transparent) inset,
+    0 24px 44px -24px color-mix(in srgb, var(--card) 70%, black);
+  transition:
+    transform 420ms var(--ease-out),
+    box-shadow 420ms var(--ease-out);
+}
+
+/* Linhas finas, como a trama de um cartão de verdade */
+.face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 14px, color-mix(in srgb, white 5%, transparent) 14px 15px);
+  pointer-events: none;
+}
+
+button.face {
+  cursor: pointer;
+}
+
+button.face:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 25%, transparent) inset,
+    0 34px 54px -26px color-mix(in srgb, var(--card) 75%, black);
+}
+
+button.face:focus-visible {
+  outline: 3px solid var(--cedula-2);
+  outline-offset: 3px;
+}
+
+.faceOff {
+  filter: grayscale(0.85);
+  opacity: 0.7;
+}
+
+.faceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faceBank {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.contactless {
+  transform: rotate(90deg);
+  opacity: 0.7;
+}
+
+.chip {
+  width: 38px;
+  height: 28px;
+  margin-top: 14px;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, transparent 45%, rgba(0, 0, 0, 0.16) 45% 55%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, rgba(0, 0, 0, 0.16) 45% 55%, transparent 55%),
+    linear-gradient(135deg, #f1d58d, #c99c3c);
+}
+
+.faceName {
+  margin-top: auto;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.faceBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.faceBottom small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.faceBottom b {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.faceDays {
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: right;
+  opacity: 0.75;
+}
+
+.faceBar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.faceBar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  opacity: 0.75;
+  transform-origin: left;
+  animation: grow 900ms var(--ease-out) 200ms both;
+}
+
+.sm .faceName {
+  font-size: 21px;
+}
+
+.sm {
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+}
+
+.lg .faceName {
+  font-size: 30px;
+}
+
+/* ---------- Lista ---------- */
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+}
+
+.totals > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+}
+
+.totals > div + div {
+  border-left: 1px solid var(--linha);
+}
+
+.totalLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+.totalValue {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.totalNote {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--tinta-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.cardItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: enter 520ms var(--ease-out) calc(var(--i) * 70ms) both;
+}
+
+.current {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-md);
+  background: var(--cartao);
+  text-align: left;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.current:hover {
+  border-color: var(--linha-forte);
+}
+
+.current span {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.current small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--tinta-3);
+  text-transform: none;
+}
+
+.current b {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.current > :last-child {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.inactive h2 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+/* ---------- Detalhe ---------- */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.back:hover {
+  color: var(--tinta);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.heroInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heroTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heroTitle h1 {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 8px 36px;
+}
+
+.limits dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+.limits dd {
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.limits dd.num {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.sectionHead h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sectionHead p,
+.muted {
+  font-size: 14px;
+  color: var(--tinta-3);
+}
+
+.strip {
+  display: flex;
+  gap: 8px;
+  padding: 2px 2px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 112px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-md);
+  background: var(--cartao);
+  text-align: left;
+  scroll-snap-align: center;
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+.tab span {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tinta-3);
+  text-transform: capitalize;
+}
+
+.tab b {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Pontinho com o estado da fatura (cor + texto do tooltip na própria fatura) */
+.tab::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cedula-2);
+}
+
+.tab_paid::after {
+  background: var(--receita);
+}
+
+.tab_closed::after {
+  background: var(--ambar);
+}
+
+.tab_overdue::after {
+  background: var(--despesa);
+}
+
+.tab:hover {
+  border-color: var(--linha-forte);
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--tinta);
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1px var(--tinta);
+}
+
+.invoice {
+  margin-top: 6px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+  animation: enter 380ms var(--ease-out) both;
+}
+
+.invoiceHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.invoiceHead > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-3);
+  text-transform: none;
+}
+
+.invoiceSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.items {
+  list-style: none;
+}
+
+.items li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 24px;
+}
+
+.items li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.itemDesc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.itemDesc strong {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemDesc small {
+  font-size: 12.5px;
+  color: var(--tinta-3);
+}
+
+.items b {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.itemOff {
+  opacity: 0.5;
+}
+
+.itemOff b {
+  text-decoration: line-through;
+}
+
+.purchases .items {
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--tinta-3);
+  transition:
+    background-color var(--dur),
+    color var(--dur);
+}
+
+.iconBtn:hover {
+  background: var(--despesa-tint);
+  color: var(--despesa);
+}
+
+/* ---------- Formulários ---------- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formError {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--despesa-tint);
+  color: var(--despesa);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cardForm {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+}
+
+.formPreview {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colors {
+  border: 0;
+}
+
+.colors legend {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.colors legend span {
+  font-weight: 400;
+  color: var(--tinta-3);
+}
+
+.colors div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--cartao),
+    0 0 0 4px var(--tinta);
+}
+
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--cedula-tint);
+}
+
+.split b {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cedula-2);
+}
+
+.split span {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+.payTotal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--papel);
+}
+
+.payTotal span {
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tinta-3);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero > :first-child {
+    max-width: 400px;
+  }
+
+  .limits {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .cardForm {
+    grid-template-columns: 1fr;
+  }
+
+  .formPreview {
+    position: static;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .totals {
+    grid-template-columns: 1fr;
+  }
+
+  .totals > div + div {
+    border-top: 1px solid var(--linha);
+    border-left: 0;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .items li {
+    padding: 12px 16px;
+  }
+
+  .invoiceHead {
+    padding: 18px 16px;
+  }
+
+  .invoiceSide {
+    align-items: flex-start;
+  }
+
+  .heroTitle h1 {
+    font-size: 36px;
+  }
+}

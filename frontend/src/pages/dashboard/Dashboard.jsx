@@ -367,7 +367,14 @@ export default function Dashboard() {
                       <small>{mon}</small>
                     </span>
                     <span className={styles.desc}>
-                      {t.description}
+                      {t.kind === 'invoice' ? (
+                        // Fatura de cartão: as parcelas aparecem somadas, com link para pagar
+                        <Link to="/app/cartoes" className={styles.invoiceLink}>
+                          {t.description}
+                        </Link>
+                      ) : (
+                        t.description
+                      )}
                       <small>{t.account}</small>
                     </span>
                     <StatusTag status={t.displayStatus} />

@@ -1,11 +1,12 @@
 const { QueryTypes, Op } = require('sequelize');
 const { sequelize, Transaction, FinancialMovement, Account, Category } = require('../../database');
 const { toCents, centsToNumber } = require('../../utils/money');
-const { today, monthRange } = require('../../utils/dates');
+const { today, monthRange, addDays } = require('../../utils/dates');
 const accountsService = require('../accounts/accounts.service');
 const transactionsService = require('../transactions/transactions.service');
 const budgetsService = require('../budgets/budgets.service');
 const goalsService = require('../goals/goals.service');
+const cardsService = require('../credit-cards/credit-cards.service');
 
 const money = (value) => centsToNumber(toCents(value));
 
@@ -176,21 +177,39 @@ const recentMovements = async (userId, { limit }) => {
 
 /** Próximas contas a vencer: despesas pendentes com vencimento, começando pelas vencidas. */
 const upcoming = async (userId, { limit }) => {
-  const rows = await Transaction.findAll({
-    where: { userId, type: 'expense', status: 'pending', dueDate: { [Op.ne]: null } },
-    include: [{ model: Account, as: 'account', attributes: ['name'] }],
-    order: [['dueDate', 'ASC']],
-    limit,
-  });
+  // Parcelas de cartão não aparecem uma a uma: aparecem somadas na fatura
+  const [rows, invoices] = await Promise.all([
+    Transaction.findAll({
+      where: { userId, type: 'expense', status: 'pending', creditCardId: null, dueDate: { [Op.ne]: null } },
+      include: [{ model: Account, as: 'account', attributes: ['name'] }],
+      order: [['dueDate', 'ASC']],
+      limit,
+    }),
+    cardsService.upcomingInvoices(userId, addDays(today(), 45)),
+  ]);
 
-  return rows.map((t) => ({
-    id: t.id,
-    description: t.description,
-    amount: money(t.amount),
-    dueDate: t.dueDate,
-    displayStatus: transactionsService.displayStatus(t),
-    account: t.account?.name,
-  }));
+  const items = [
+    ...rows.map((t) => ({
+      id: t.id,
+      kind: 'transaction',
+      description: t.description,
+      amount: money(t.amount),
+      dueDate: t.dueDate,
+      displayStatus: transactionsService.displayStatus(t),
+      account: t.account?.name,
+    })),
+    ...invoices.map((invoice) => ({
+      id: invoice.id,
+      kind: 'invoice',
+      description: `Fatura ${invoice.creditCard.name}`,
+      amount: invoice.total,
+      dueDate: invoice.dueDate,
+      displayStatus: invoice.status === 'overdue' ? 'overdue' : 'pending',
+      account: 'Cartão de crédito',
+    })),
+  ];
+
+  return items.sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, limit);
 };
 
 module.exports = { summary, monthlyComparison, expensesByCategory, balanceEvolution, recentMovements, upcoming, lastMonths };

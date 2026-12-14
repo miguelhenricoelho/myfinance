@@ -117,11 +117,15 @@ Todas as rotas, menos `/health` e as de `/auth/register` e `/auth/login`, exigem
 | Método | Endpoint | Descrição |
 |---|---|---|
 | GET | `/api/health` | Verifica se a API está no ar e se o banco responde |
-| POST | `/api/auth/register` | Cria a conta e já devolve o token |
+| POST | `/api/auth/register` | Cria a conta. Com e-mail configurado, responde 202 e manda o link de confirmação; sem, já devolve o token |
+| POST | `/api/auth/verify-email` | Confirma o cadastro pelo token do link e devolve a sessão |
+| POST | `/api/auth/resend-verification` | Reenvia o link de confirmação |
+| POST | `/api/auth/forgot-password` | Envia o link para criar uma senha nova |
+| POST | `/api/auth/reset-password` | Troca a senha pelo token do link e devolve a sessão |
 | POST | `/api/auth/login` | Entra e devolve o token |
 | GET | `/api/auth/me` | Dados do usuário autenticado |
 | GET | `/api/users/profile` | Consultar perfil |
-| PUT | `/api/users/profile` | Atualizar nome, telefone e nascimento |
+| PUT | `/api/users/profile` | Atualizar nome, telefone, nascimento e o lembrete por e-mail |
 | PUT | `/api/users/password` | Trocar a senha (confere a atual) |
 
 ### Contas
@@ -208,6 +212,54 @@ O status muda sozinho: ao chegar no valor desejado a meta vira `completed`, e um
 | GET | `/api/budgets/:id/progress` | Gasto, disponível, percentual e estado de cada categoria |
 
 O realizado soma só despesas pagas com competência no mês (RN071). Cada categoria fica `ok`, `alert` a partir de 80% (RN072) ou `over` acima do limite (RN073). O dashboard mostra o orçamento do mês e as metas ativas.
+
+### Cartões, faturas e compras parceladas
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/credit-cards` | Cartões com limite usado, disponível e a fatura atual |
+| POST | `/api/credit-cards` | Cadastra (RN045, RN046) |
+| GET | `/api/credit-cards/:id` | Consulta |
+| PUT | `/api/credit-cards/:id` | Atualiza (o limite não fica abaixo do já usado) |
+| DELETE | `/api/credit-cards/:id` | Desativa (ou exclui, se nunca teve compras) |
+| GET | `/api/credit-cards/:id/invoices` | Faturas com total e situação: aberta, fechada, vencida ou paga |
+| GET | `/api/invoices/:id` | Fatura com as parcelas |
+| PATCH | `/api/invoices/:id/pay` | Paga a fatura: uma única saída na conta (RN050) |
+| GET | `/api/purchases` | Compras, com filtro por cartão |
+| POST | `/api/purchases` | Registra e divide em parcelas (RN052 a RN055) |
+| GET | `/api/purchases/:id/installments` | Parcelas da compra (RN056) |
+| DELETE | `/api/purchases/:id` | Cancela as parcelas não pagas e devolve o limite (RN057) |
+
+Cada parcela também vira um lançamento de despesa pendente (`transactions.credit_card_id`), com a categoria da compra. Assim ela entra nos relatórios e no orçamento. Ao pagar a fatura, essas despesas ficam pagas sem gerar movimentação própria, e uma única movimentação de saída (`financial_movements.invoice_id`) tira o valor da conta: a compra conta uma vez como despesa e o dinheiro sai uma vez do saldo (RN051). Essas parcelas não podem ser pagas nem canceladas pela tela de lançamentos.
+
+### Recorrências
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/recurrences` | Lista com as próximas datas e o custo mensal estimado |
+| POST | `/api/recurrences` | Cria (semanal, mensal, bimestral, trimestral, semestral ou anual) |
+| PUT | `/api/recurrences/:id` | Altera; com `applyToPending`, também as ocorrências pendentes já lançadas (RN044) |
+| PATCH | `/api/recurrences/:id/pause` | Pausa sem apagar o histórico (RN043) |
+| PATCH | `/api/recurrences/:id/resume` | Retoma a partir de hoje |
+| DELETE | `/api/recurrences/:id` | Encerra; os lançamentos já feitos continuam |
+
+As ocorrências são lançadas como despesas pendentes 30 dias antes da data. A geração roda ao abrir lançamentos, o painel e as recorrências, e de hora em hora na API. A recorrência é travada durante a geração e há um índice único em `(recurrence_id, competence_date)`, então nada é lançado duas vezes (RN041).
+
+### Busca e administração
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/search?q=` | Busca rápida em tudo que é do usuário |
+| GET | `/api/admin/stats` | Indicadores da plataforma (só contagens) |
+| GET | `/api/admin/users` | Usuários, com busca e filtro de situação |
+| PATCH | `/api/admin/users/:id/status` | Ativa ou desativa (RN007) |
+| GET/POST/PUT | `/api/admin/categories` | Categorias padrão |
+
+As rotas `/api/admin` exigem o perfil `admin`.
+
+### E-mails
+
+O envio usa a API HTTP do Brevo (`BREVO_API_KEY` e `EMAIL_FROM`), porque o plano gratuito do Render bloqueia SMTP. Sem a chave, os e-mails aparecem no terminal e o cadastro não exige confirmação. Nos testes, ficam numa caixa de saída em memória.
 
 ### Relatórios
 

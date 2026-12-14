@@ -11,6 +11,10 @@ const reportRoutes = require('./modules/reports/reports.routes');
 const transferRoutes = require('./modules/transfers/transfers.routes');
 const goalRoutes = require('./modules/goals/goals.routes');
 const budgetRoutes = require('./modules/budgets/budgets.routes');
+const creditCardRoutes = require('./modules/credit-cards/credit-cards.routes');
+const recurrenceRoutes = require('./modules/recurrences/recurrences.routes');
+const searchRoutes = require('./modules/search/search.routes');
+const adminRoutes = require('./modules/admin/admin.routes');
 
 const router = Router();
 
@@ -42,5 +46,13 @@ router.use('/reports', authenticate, reportRoutes);
 router.use('/transfers', authenticate, transferRoutes);
 router.use('/goals', authenticate, goalRoutes);
 router.use('/budgets', authenticate, budgetRoutes);
+router.use('/credit-cards', authenticate, creditCardRoutes.cards);
+router.use('/invoices', authenticate, creditCardRoutes.invoices);
+router.use('/purchases', authenticate, creditCardRoutes.purchases);
+router.use('/recurrences', authenticate, recurrenceRoutes);
+router.use('/search', authenticate, searchRoutes);
+
+// Área administrativa: exige estar logado e ter o perfil admin
+router.use('/admin', authenticate, adminRoutes);
 
 module.exports = router;

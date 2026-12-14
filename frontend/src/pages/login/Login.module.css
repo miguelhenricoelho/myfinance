@@ -30,3 +30,37 @@
     transform: translateX(-2px);
   }
 }
+
+.pending {
+  background: var(--ambar-tint);
+  color: var(--tinta);
+  animation: none;
+}
+
+.resend {
+  display: block;
+  margin-top: 8px;
+  color: var(--cedula-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resend:disabled {
+  color: var(--receita);
+  text-decoration: none;
+  cursor: default;
+}
+
+.forgot {
+  align-self: flex-end;
+  margin-top: -8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cedula-2);
+}
+
+.forgot:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

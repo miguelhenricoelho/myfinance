@@ -8,6 +8,7 @@ import { usersApi } from '../../services/users/users';
 import { parseApiError } from '../../services/api/api';
 import { formatDate } from '../../utils/format/format';
 import { validatePassword } from '../../utils/validation/validation';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
 import styles from './Profile.module.css';
 
 export default function Profile() {
@@ -21,6 +22,21 @@ export default function Profile() {
   const [password, setPassword] = useState({ currentPassword: '', newPassword: '' });
   const [passwordErrors, setPasswordErrors] = useState({});
   const [savingPassword, setSavingPassword] = useState(false);
+  const [savingNotify, setSavingNotify] = useState(false);
+
+  // Lembrete por e-mail das contas que vencem no dia seguinte
+  const toggleNotify = async () => {
+    setSavingNotify(true);
+    try {
+      const next = await usersApi.updateProfile({ notifyDueDates: !user.notifyDueDates });
+      updateUser(next);
+      toast.success(next.notifyDueDates ? 'Lembretes por e-mail ligados.' : 'Lembretes por e-mail desligados.');
+    } catch (err) {
+      toast.error(parseApiError(err).message);
+    } finally {
+      setSavingNotify(false);
+    }
+  };
 
   const saveProfile = async (e) => {
     e.preventDefault();
@@ -116,6 +132,34 @@ export default function Profile() {
             Alterar senha
           </Button>
         </form>
+
+        <section className={`${styles.card} ${styles.prefs}`}>
+          <h2>Preferências</h2>
+          <div className={styles.pref}>
+            <div className={styles.prefText}>
+              <strong>Aparência</strong>
+              <span>Automático segue o tema do seu computador ou celular.</span>
+            </div>
+            <ThemeToggle showLabels />
+          </div>
+          <div className={styles.pref}>
+            <div className={styles.prefText}>
+              <strong>Lembretes por e-mail</strong>
+              <span>Um e-mail na véspera das contas e faturas que vão vencer.</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={Boolean(user.notifyDueDates)}
+              aria-label="Lembretes por e-mail"
+              className={styles.switch}
+              disabled={savingNotify}
+              onClick={toggleNotify}
+            >
+              <i />
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -60,7 +60,7 @@ Cada regra é garantida **no backend**, em uma ou mais camadas:
 
 No código, cada ponto que aplica uma regra leva o código dela em um comentário (ex.: `// RN036`).
 
-Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a parte indicada · — fica para uma próxima versão
+Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a parte indicada
 
 ### 5.1 Autenticação e usuários
 
@@ -133,33 +133,33 @@ Legenda da coluna **Status**: ✅ implementada e testada · ⏳ planejada para a
 
 ### 5.7 Despesas recorrentes
 
-Despesas recorrentes, cartões de crédito e compras parceladas são diferenciais do briefing (seção 14) e ficaram para uma próxima versão. A modelagem delas já está no DER.
+Despesas recorrentes, cartões de crédito e compras parceladas são diferenciais do briefing (seção 14), entregues como melhorias na branch `dev-4`.
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN040 | Lançamentos gerados conforme a frequência | Próxima versão | — |
-| RN041 | Uma ocorrência não é gerada duas vezes no mesmo período | Próxima versão | — |
-| RN042 | Data final opcional | Próxima versão | — |
-| RN043 | Pausar sem perder o histórico | Próxima versão | — |
-| RN044 | Alteração escolhe entre próximas ocorrências ou também as futuras não pagas | Próxima versão | — |
+| RN040 | Lançamentos gerados conforme a frequência | 4 | ✅ |
+| RN041 | Uma ocorrência não é gerada duas vezes no mesmo período | 4 | ✅ |
+| RN042 | Data final opcional | 4 | ✅ |
+| RN043 | Pausar sem perder o histórico | 4 | ✅ |
+| RN044 | Alteração escolhe entre próximas ocorrências ou também as futuras não pagas | 4 | ✅ |
 
 ### 5.8 Cartões de crédito e compras parceladas
 
 | Código | Regra | Parte | Status |
 |---|---|---|---|
-| RN045 | Limite total maior que zero | Próxima versão | — |
-| RN046 | Dias de fechamento e vencimento válidos no mês | Próxima versão | — |
-| RN047 | Compras agrupadas em faturas pela data de fechamento | Próxima versão | — |
-| RN048 | Compra após o fechamento vai para a próxima fatura | Próxima versão | — |
-| RN049 | Limite disponível = limite total − valores comprometidos | Próxima versão | — |
-| RN050 | Pagar a fatura gera saída na conta escolhida | Próxima versão | — |
-| RN051 | Pagar a fatura não conta cada compra de novo como despesa | Próxima versão | — |
-| RN052 | Valor total da compra maior que zero | Próxima versão | — |
-| RN053 | Quantidade de parcelas é inteiro positivo | Próxima versão | — |
-| RN054 | Soma das parcelas igual ao total, com arredondamento em centavos | Próxima versão | — |
-| RN055 | Cada parcela vai para a fatura correspondente | Próxima versão | — |
-| RN056 | Consultar todas as parcelas de uma compra | Próxima versão | — |
-| RN057 | Cancelar a compra atualiza parcelas e limite, respeitando faturas pagas | Próxima versão | — |
+| RN045 | Limite total maior que zero | 4 | ✅ |
+| RN046 | Dias de fechamento e vencimento válidos no mês | 4 | ✅ |
+| RN047 | Compras agrupadas em faturas pela data de fechamento | 4 | ✅ |
+| RN048 | Compra após o fechamento vai para a próxima fatura | 4 | ✅ |
+| RN049 | Limite disponível = limite total − valores comprometidos | 4 | ✅ |
+| RN050 | Pagar a fatura gera saída na conta escolhida | 4 | ✅ |
+| RN051 | Pagar a fatura não conta cada compra de novo como despesa | 4 | ✅ |
+| RN052 | Valor total da compra maior que zero | 4 | ✅ |
+| RN053 | Quantidade de parcelas é inteiro positivo | 4 | ✅ |
+| RN054 | Soma das parcelas igual ao total, com arredondamento em centavos | 4 | ✅ |
+| RN055 | Cada parcela vai para a fatura correspondente | 4 | ✅ |
+| RN056 | Consultar todas as parcelas de uma compra | 4 | ✅ |
+| RN057 | Cancelar a compra atualiza parcelas e limite, respeitando faturas pagas | 4 | ✅ |
 
 ### 5.9 Transferências
 
@@ -216,3 +216,16 @@ Despesas recorrentes, cartões de crédito e compras parceladas são diferenciai
 | RNF008 | Disponibilidade | Publicação na Parte 4 (frontend no Netlify, API e banco no Render) |
 | RNF009 | Documentação | Pasta `docs/` e README com instalação |
 | RNF010 | Compatibilidade | Navegadores atuais (Chrome, Edge, Firefox, Safari) |
+
+
+## 7. Melhorias além do briefing
+
+| Melhoria | Como funciona |
+|---|---|
+| Confirmação de cadastro por e-mail | A conta nasce pendente e só é ativada pelo link enviado ao e-mail (vale 24 h, uso único, só o hash do token fica no banco). Sem confirmar, não há login. |
+| Recuperação de senha | Link por e-mail que vale 1 hora e uma única vez. A resposta é a mesma exista o e-mail ou não. |
+| Lembrete de vencimento | Um e-mail por dia, a partir das 8h, com as contas e faturas que vencem hoje ou amanhã. Pode ser desligado no perfil. |
+| Tema claro, escuro e automático | Escolha salva no navegador; o automático segue o sistema. |
+| Cor do banco | O ícone da conta e o cartão ganham a cor do banco reconhecido pelo nome. |
+| Painel administrativo | Indicadores, usuários (ativar e desativar) e categorias padrão, sem acesso a valores ou lançamentos (seção 3.2). |
+| Busca rápida (Ctrl + K) | Procura telas, lançamentos, contas, cartões, metas, recorrências e categorias do usuário. |

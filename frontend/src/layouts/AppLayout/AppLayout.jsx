@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LogOut, Menu, X } from 'lucide-react';
+import { LogOut, Menu, Search, X } from 'lucide-react';
 import Logo from '../../components/Logo/Logo';
 import { useAuth } from '../../contexts/auth/useAuth';
-import { navigation } from './navigation';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
+import CommandPalette from '../../components/CommandPalette/CommandPalette';
+import { adminNavigation, extraPages, navigation } from './navigation';
 import styles from './AppLayout.module.css';
 
 const initials = (name = '') =>
@@ -19,6 +21,22 @@ export default function AppLayout() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+
+  const groups = useMemo(() => (user?.role === 'admin' ? [...navigation, adminNavigation] : navigation), [user?.role]);
+  const pages = useMemo(() => [...groups.flatMap((g) => g.items), ...extraPages], [groups]);
+
+  // Ctrl + K (ou Cmd + K no Mac) abre a busca rápida de qualquer tela
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearching((s) => !s);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -36,9 +54,14 @@ export default function AppLayout() {
     <div className={styles.shell}>
       <header className={styles.topbar}>
         <Logo to="/app" />
-        <button className={styles.menuBtn} onClick={() => setOpen(true)} aria-label="Abrir menu">
-          <Menu size={22} strokeWidth={1.7} />
-        </button>
+        <div className={styles.topActions}>
+          <button className={styles.menuBtn} onClick={() => setSearching(true)} aria-label="Buscar">
+            <Search size={20} strokeWidth={1.7} />
+          </button>
+          <button className={styles.menuBtn} onClick={() => setOpen(true)} aria-label="Abrir menu">
+            <Menu size={22} strokeWidth={1.7} />
+          </button>
+        </div>
       </header>
 
       <div className={`${styles.scrim} ${open ? styles.scrimOn : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
@@ -51,8 +74,21 @@ export default function AppLayout() {
           </button>
         </div>
 
+        <button
+          type="button"
+          className={styles.searchBtn}
+          onClick={() => {
+            setOpen(false);
+            setSearching(true);
+          }}
+        >
+          <Search size={16} strokeWidth={1.8} aria-hidden="true" />
+          <span>Buscar</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
         <nav className={styles.nav}>
-          {navigation.map((group) => (
+          {groups.map((group) => (
             <div key={group.label ?? 'main'} className={styles.group}>
               {group.label && <p className={styles.groupLabel}>{group.label}</p>}
               {group.items.map(({ to, label, icon: Icon, end }) => (
@@ -70,6 +106,11 @@ export default function AppLayout() {
             </div>
           ))}
         </nav>
+
+        <div className={styles.theme}>
+          <span>Tema</span>
+          <ThemeToggle tone="sidebar" />
+        </div>
 
         <div className={styles.me}>
           <NavLink
@@ -95,6 +136,8 @@ export default function AppLayout() {
       <main className={styles.main}>
         <Outlet />
       </main>
+
+      <CommandPalette open={searching} onClose={() => setSearching(false)} pages={pages} />
     </div>
   );
 }

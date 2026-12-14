@@ -12,6 +12,7 @@ Aplicação web full stack de gestão financeira pessoal: contas, receitas, desp
 | 2 | `dev-2` | Autenticação com JWT, contas, categorias, receitas, despesas, pagamentos e perfil | ✅ Entregue |
 | 3 | `dev-3` | Dashboard com gráficos e relatórios com exportação CSV e impressão em PDF | ✅ Entregue |
 | 4 | `dev-4` | Transferências, metas, orçamentos e testes | ✅ Entregue |
+| Melhorias | `dev-4` | Cartões e compras parceladas, recorrências, confirmação de e-mail, recuperação de senha, lembretes, tema escuro, painel admin e busca rápida | ✅ Entregue |
 
 ## Documentação
 

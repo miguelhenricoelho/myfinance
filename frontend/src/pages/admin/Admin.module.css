@@ -1,0 +1,399 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1240px;
+  animation: enter 500ms var(--ease-out) both;
+}
+
+.skeleton {
+  height: 320px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(90deg, var(--cartao), var(--papel-2), var(--cartao));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 22px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+  animation: enter 450ms var(--ease-out) calc(var(--i) * 60ms) both;
+}
+
+.kpi svg {
+  margin-bottom: 8px;
+  color: var(--cedula-2);
+}
+
+.kpi span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+.kpi b {
+  font-family: var(--serif);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.kpi small {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  padding: 22px 24px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+}
+
+.panel h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  gap: 14px;
+  height: 200px;
+  margin-top: 18px;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+}
+
+.bar b {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tinta-2);
+}
+
+.bar i {
+  width: 100%;
+  min-height: 3px;
+  max-width: 46px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--cedula-2), var(--receita));
+  transform-origin: bottom;
+  animation: rise-bar 800ms var(--ease-out) calc(var(--i) * 70ms) both;
+}
+
+.bar span {
+  font-size: 12.5px;
+  color: var(--tinta-3);
+}
+
+.usage {
+  margin-top: 10px;
+  list-style: none;
+}
+
+.usage li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  color: var(--tinta-2);
+}
+
+.usage li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.usage span {
+  flex: 1;
+  font-size: 14.5px;
+  color: var(--tinta);
+}
+
+.usage b {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--cedula-tint);
+  font-size: 13px;
+  color: var(--cedula-2);
+}
+
+/* Usuários */
+
+.users {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  max-width: 380px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-md);
+  background: var(--cartao);
+  color: var(--tinta-3);
+}
+
+.search:focus-within {
+  border-color: var(--cedula-2);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--tinta);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+  transition: opacity var(--dur);
+}
+
+.loading {
+  opacity: 0.6;
+}
+
+.table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--linha);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tinta-3);
+  text-align: left;
+}
+
+.table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  color: var(--tinta-2);
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--linha);
+}
+
+.table td:global(.num) {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.num {
+  text-align: right !important;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.who strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.who em {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--cedula);
+  color: var(--sobre-cedula);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.who small {
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.rowAction {
+  text-align: right;
+}
+
+.empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--tinta-3);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+
+/* Categorias padrão */
+
+.cats {
+  margin-top: 12px;
+  list-style: none;
+}
+
+.cats li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.cats li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.catName {
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.catName:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cats small {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.off {
+  opacity: 0.55;
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--linha-forte);
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cartao);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--receita);
+}
+
+.switch[aria-checked='true'] i {
+  transform: translateX(16px);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes rise-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .kpis,
+  .twoCols {
+    grid-template-columns: 1fr;
+  }
+}

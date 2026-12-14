@@ -21,4 +21,13 @@ const registerLimiter = rateLimit({
   message: message('Muitos cadastros a partir deste endereço. Tente mais tarde.'),
 });
 
-module.exports = { loginLimiter, registerLimiter };
+// Links por e-mail: evita usar o MyFinance para mandar spam ou adivinhar tokens
+const emailLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: isTest ? 1000 : 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: message('Muitos pedidos seguidos. Aguarde alguns minutos e tente de novo.'),
+});
+
+module.exports = { loginLimiter, registerLimiter, emailLimiter };

@@ -1,5 +1,5 @@
 const { QueryTypes } = require('sequelize');
-const { sequelize, Account, Transaction, FinancialMovement } = require('../../database');
+const { sequelize, Account, Transaction, FinancialMovement, CreditCard, RecurringExpense } = require('../../database');
 const { findOwned } = require('../../utils/ownership');
 const { toCents, centsToNumber } = require('../../utils/money');
 
@@ -79,12 +79,14 @@ const update = async (userId, id, data) => {
 const remove = async (userId, id) => {
   const account = await findOwned(Account, id, userId, { notFoundMessage: 'Conta não encontrada.' });
 
-  const [transactions, movements] = await Promise.all([
+  const counts = await Promise.all([
     Transaction.count({ where: { accountId: id } }),
     FinancialMovement.count({ where: { accountId: id } }),
+    CreditCard.count({ where: { accountId: id } }),
+    RecurringExpense.count({ where: { accountId: id } }),
   ]);
 
-  if (transactions + movements > 0) {
+  if (counts.some((count) => count > 0)) {
     await account.update({ status: 'inactive' });
     return { action: 'deactivated', message: 'A conta tem histórico, então foi desativada em vez de excluída.' };
   }

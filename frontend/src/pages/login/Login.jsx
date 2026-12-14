@@ -6,7 +6,7 @@ import AuthShowcase from '../../components/AuthShowcase/AuthShowcase';
 import TextField from '../../components/TextField/TextField';
 import Button from '../../components/Button/Button';
 import { useAuth } from '../../contexts/auth/useAuth';
-import { parseApiError } from '../../services/api/api';
+import { api, parseApiError } from '../../services/api/api';
 import { validateEmail } from '../../utils/validation/validation';
 import styles from './Login.module.css';
 
@@ -17,6 +17,9 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  // E-mail ainda não confirmado: mostra a opção de reenviar o link
+  const [pendingEmail, setPendingEmail] = useState('');
+  const [resent, setResent] = useState(false);
 
   const update = (field) => (e) => {
     setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -38,9 +41,11 @@ export default function Login() {
       // O redirecionamento acontece no PublicOnlyRoute assim que a sessão começa
       await signIn({ email: form.email.trim(), password: form.password });
     } catch (err) {
-      const { message, fields } = parseApiError(err);
+      const { message, fields, code } = parseApiError(err);
       setErrors(fields);
       setFormError(message);
+      setPendingEmail(code === 'EMAIL_NOT_VERIFIED' ? form.email.trim() : '');
+      setResent(false);
       setSubmitting(false);
     }
   };
@@ -63,8 +68,21 @@ export default function Login() {
     >
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         {formError && (
-          <div className={styles.alert} role="alert">
+          <div className={`${styles.alert} ${pendingEmail ? styles.pending : ''}`} role="alert">
             {formError}
+            {pendingEmail && (
+              <button
+                type="button"
+                className={styles.resend}
+                disabled={resent}
+                onClick={async () => {
+                  await api.post('/auth/resend-verification', { email: pendingEmail }).catch(() => {});
+                  setResent(true);
+                }}
+              >
+                {resent ? 'Link reenviado. Confira seu e-mail.' : 'Reenviar o link de confirmação'}
+              </button>
+            )}
           </div>
         )}
 
@@ -87,6 +105,9 @@ export default function Login() {
           onChange={update('password')}
           error={errors.password}
         />
+        <Link to="/esqueci-senha" className={styles.forgot}>
+          Esqueci minha senha
+        </Link>
 
         <Button type="submit" size="lg" block loading={submitting} iconRight={ArrowRight}>
           Entrar

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Banknote, History, Landmark, Pencil, PiggyBank, Plus, Power, Smartphone, Trash2, Wallet } from 'lucide-react';
+import { History, Pencil, Plus, Power, Trash2, Wallet } from 'lucide-react';
 import PageHeader from '../../components/PageHeader/PageHeader';
 import Button from '../../components/Button/Button';
 import Money from '../../components/Money/Money';
@@ -14,8 +14,9 @@ import { formatMoney } from '../../utils/format/format';
 import AccountForm from './AccountForm';
 import AccountHistory from './AccountHistory';
 import styles from './Accounts.module.css';
+import { bankStyle } from '../../utils/banks/banks';
+import { TYPE_ICONS } from './accountIcons';
 
-const TYPE_ICONS = { checking: Landmark, savings: PiggyBank, digital: Smartphone, wallet: Wallet, cash: Banknote, other: Wallet };
 
 const loadAccounts = () => accountsApi.list({ status: 'all' });
 
@@ -76,7 +77,7 @@ export default function Accounts() {
     return (
       <article key={account.id} className={`${styles.card} ${isInactive ? styles.cardOff : ''}`} style={{ '--i': i }}>
         <div className={styles.cardTop}>
-          <span className={styles.typeIc}>
+          <span className={styles.typeIc} style={bankStyle(account.institution, account.name)}>
             <Icon size={19} strokeWidth={1.6} />
           </span>
           <div className={styles.cardName}>

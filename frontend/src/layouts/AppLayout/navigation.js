@@ -6,7 +6,10 @@ import {
   LayoutGrid,
   ListTree,
   PiggyBank,
+  Repeat,
+  ShieldCheck,
   Target,
+  UserRound,
   Wallet,
 } from 'lucide-react';
 
@@ -25,10 +28,20 @@ export const navigation = [
   {
     label: 'Planejamento',
     items: [
-      { to: '/app/cartoes', label: 'Cartões', icon: CreditCard, part: 'futuro', description: 'Faturas, limite disponível e compras parceladas.' },
+      { to: '/app/cartoes', label: 'Cartões', icon: CreditCard },
+      { to: '/app/recorrencias', label: 'Recorrências', icon: Repeat },
       { to: '/app/metas', label: 'Metas', icon: Target },
       { to: '/app/orcamentos', label: 'Orçamentos', icon: PiggyBank },
       { to: '/app/relatorios', label: 'Relatórios', icon: BarChart3 },
     ],
   },
 ];
+
+// Só aparece para o perfil administrador
+export const adminNavigation = {
+  label: 'Administração',
+  items: [{ to: '/app/admin', label: 'Painel admin', icon: ShieldCheck }],
+};
+
+// Telas extras que a busca rápida também encontra
+export const extraPages = [{ to: '/app/perfil', label: 'Meu perfil', icon: UserRound }];

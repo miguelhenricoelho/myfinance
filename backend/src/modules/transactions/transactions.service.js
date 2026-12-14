@@ -1,5 +1,5 @@
 const { Op, fn, col, literal } = require('sequelize');
-const { sequelize, Transaction, Account, Category, FinancialMovement } = require('../../database');
+const { sequelize, Transaction, Account, Category, FinancialMovement, CreditCard } = require('../../database');
 const AppError = require('../../utils/AppError');
 const { findOwned } = require('../../utils/ownership');
 const { toCents, centsToNumber } = require('../../utils/money');
@@ -13,6 +13,7 @@ const OPPOSITE = { in: 'out', out: 'in' };
 const include = [
   { model: Account, as: 'account', attributes: ['id', 'name', 'type', 'status'] },
   { model: Category, as: 'category', attributes: ['id', 'name', 'type', 'color', 'icon'] },
+  { model: CreditCard, as: 'creditCard', attributes: ['id', 'name', 'color'] },
 ];
 
 // RN037: "vencida" é calculada aqui, nunca gravada no banco
@@ -34,8 +35,20 @@ const serialize = (t) => ({
   category: t.category
     ? { id: t.category.id, name: t.category.name, color: t.category.color, icon: t.category.icon }
     : null,
+  creditCard: t.creditCard ? { id: t.creditCard.id, name: t.creditCard.name, color: t.creditCard.color } : null,
+  recurrenceId: t.recurrenceId || null,
   createdAt: t.createdAt,
 });
+
+// RN051: parcela de cartão só muda pela fatura ou cancelando a compra
+const ensureNotCardInstallment = (t) => {
+  if (t.creditCardId) {
+    throw AppError.conflict(
+      'Esta despesa é uma parcela de compra no cartão. Ela é paga junto com a fatura, e para desfazer é preciso cancelar a compra em Cartões.',
+      'CARD_INSTALLMENT',
+    );
+  }
+};
 
 /* ---------- Verificações de vínculo ---------- */
 
@@ -110,6 +123,7 @@ const buildWhere = (userId, filters) => {
   if (filters.type) where.type = filters.type;
   if (filters.accountId) where.accountId = filters.accountId;
   if (filters.categoryId) where.categoryId = filters.categoryId;
+  if (filters.creditCardId) where.creditCardId = filters.creditCardId;
 
   if (filters.from || filters.to) {
     where.competenceDate = {
@@ -227,6 +241,10 @@ const update = async (userId, id, data) => {
   const t = await findOwned(Transaction, id, userId, { notFoundMessage: 'Lançamento não encontrado.' });
 
   if (t.status === 'canceled') throw AppError.conflict('Lançamentos cancelados não podem ser editados.', 'TRANSACTION_CANCELED');
+  if (t.creditCardId) {
+    const blocked = Object.keys(data).filter((key) => !['description', 'notes', 'categoryId'].includes(key));
+    if (blocked.length) ensureNotCardInstallment(t);
+  }
 
   // Valor, conta e datas de algo já pago mudariam o saldo: é preciso cancelar e lançar de novo
   if (t.status !== 'pending') {
@@ -256,6 +274,7 @@ const settle = async (userId, id, expectedType, { paymentDate, accountId }) => {
   await sequelize.transaction(async (transaction) => {
     const t = await Transaction.findOne({ where: { id, userId }, transaction, lock: transaction.LOCK.UPDATE });
     if (!t) throw AppError.notFound('Lançamento não encontrado.');
+    ensureNotCardInstallment(t);
 
     if (t.type !== expectedType) {
       throw AppError.conflict(
@@ -292,6 +311,7 @@ const cancel = async (userId, id) => {
   await sequelize.transaction(async (transaction) => {
     const t = await Transaction.findOne({ where: { id, userId }, transaction, lock: transaction.LOCK.UPDATE });
     if (!t) throw AppError.notFound('Lançamento não encontrado.');
+    ensureNotCardInstallment(t);
     if (t.status === 'canceled') throw AppError.conflict('Este lançamento já está cancelado.', 'TRANSACTION_CANCELED');
 
     if (t.status !== 'pending') await createReversalMovement(t, transaction);
@@ -308,6 +328,7 @@ const cancel = async (userId, id) => {
  */
 const remove = async (userId, id) => {
   const t = await findOwned(Transaction, id, userId, { notFoundMessage: 'Lançamento não encontrado.' });
+  ensureNotCardInstallment(t);
   const movements = await FinancialMovement.count({ where: { transactionId: id } });
 
   if (movements > 0) {

@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
+import { useTheme } from '../../contexts/theme/useTheme';
 
 /** Lê as cores do design system (tokens.css) para usar nos gráficos SVG. */
 export function useChartTheme() {
+  // Relê as cores quando o tema muda
+  const { theme } = useTheme();
   return useMemo(() => {
     const css = getComputedStyle(document.documentElement);
     const v = (name) => css.getPropertyValue(name).trim();
@@ -17,8 +20,9 @@ export function useChartTheme() {
       papel2: v('--papel-2'),
       mono: v('--mono'),
       sans: v('--sans'),
+      theme,
     };
-  }, []);
+  }, [theme]);
 }
 
 export const axisProps = (theme) => ({

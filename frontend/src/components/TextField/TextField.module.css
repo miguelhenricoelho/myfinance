@@ -47,7 +47,7 @@
   outline: none;
   border-color: var(--cedula-2);
   box-shadow: 0 0 0 4px var(--cedula-tint);
-  background: #fff;
+  background: var(--campo);
 }
 
 .input[type='date'] {

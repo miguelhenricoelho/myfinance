@@ -12,6 +12,10 @@ class User extends Model {
     return this.status === 'active';
   }
 
+  isPending() {
+    return this.status === 'pending';
+  }
+
   // Dados que podem sair pela API: nunca inclui o hash da senha
   toPublicJSON() {
     return {
@@ -22,6 +26,8 @@ class User extends Model {
       birthDate: this.birthDate,
       role: this.role,
       status: this.status,
+      emailVerified: Boolean(this.emailVerifiedAt),
+      notifyDueDates: this.notifyDueDates,
       createdAt: this.createdAt,
     };
   }
@@ -44,8 +50,11 @@ module.exports = (sequelize) => {
       phone: { type: DataTypes.STRING(20), allowNull: true },
       birthDate: { type: DataTypes.DATEONLY, allowNull: true },
       role: { type: DataTypes.ENUM('user', 'admin'), allowNull: false, defaultValue: 'user' },
-      status: { type: DataTypes.ENUM('active', 'inactive'), allowNull: false, defaultValue: 'active' },
+      status: { type: DataTypes.ENUM('pending', 'active', 'inactive'), allowNull: false, defaultValue: 'active' },
       lastLoginAt: { type: DataTypes.DATE, allowNull: true },
+      emailVerifiedAt: { type: DataTypes.DATE, allowNull: true },
+      notifyDueDates: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
+      lastReminderOn: { type: DataTypes.DATEONLY, allowNull: true },
     },
     {
       sequelize,

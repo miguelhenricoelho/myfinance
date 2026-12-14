@@ -26,4 +26,12 @@ module.exports = {
     expiresIn: process.env.JWT_EXPIRES_IN || '1d',
   },
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || (isTest ? 4 : 12),
+  // Endereço do site, usado nos links enviados por e-mail
+  appUrl: (process.env.APP_URL || process.env.CORS_ORIGIN || 'http://localhost:5173').split(',')[0].trim().replace(/\/$/, ''),
+  email: {
+    // Envio pela API HTTP do Brevo (o Render gratuito bloqueia SMTP)
+    apiKey: process.env.BREVO_API_KEY || '',
+    from: process.env.EMAIL_FROM || '',
+    fromName: process.env.EMAIL_FROM_NAME || 'MyFinance',
+  },
 };

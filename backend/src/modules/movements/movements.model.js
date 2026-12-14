@@ -6,6 +6,7 @@ class FinancialMovement extends Model {
     FinancialMovement.belongsTo(models.Account, { foreignKey: 'accountId', as: 'account' });
     FinancialMovement.belongsTo(models.Transaction, { foreignKey: 'transactionId', as: 'transaction' });
     FinancialMovement.belongsTo(models.Transfer, { foreignKey: 'transferId', as: 'transfer' });
+    FinancialMovement.belongsTo(models.Invoice, { foreignKey: 'invoiceId', as: 'invoice' });
   }
 }
 
@@ -17,6 +18,7 @@ module.exports = (sequelize) => {
       accountId: { type: DataTypes.UUID, allowNull: false },
       transactionId: { type: DataTypes.UUID, allowNull: true },
       transferId: { type: DataTypes.UUID, allowNull: true },
+      invoiceId: { type: DataTypes.UUID, allowNull: true },
       type: { type: DataTypes.ENUM('in', 'out'), allowNull: false },
       amount: { type: DataTypes.DECIMAL(14, 2), allowNull: false },
       movementDate: { type: DataTypes.DATEONLY, allowNull: false },

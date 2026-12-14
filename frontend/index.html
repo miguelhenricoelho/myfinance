@@ -7,6 +7,16 @@
     <meta name="theme-color" content="#0E3B2E" />
     <meta name="description" content="MyFinance: sua vida financeira organizada em um só lugar." />
     <title>MyFinance · Sua vida financeira organizada</title>
+    <script>
+      // Aplica o tema salvo antes de a página aparecer (evita piscar em branco no tema escuro)
+      (function () {
+        try {
+          var mode = localStorage.getItem('myfinance:theme') || 'auto';
+          var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

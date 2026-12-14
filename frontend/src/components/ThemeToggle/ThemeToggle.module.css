@@ -1,0 +1,68 @@
+.toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+/* No menu lateral (fundo verde) */
+.sidebar {
+  background: rgba(243, 239, 230, 0.06);
+}
+
+.sidebar .option {
+  color: rgba(243, 239, 230, 0.55);
+}
+
+.sidebar .option:hover {
+  color: var(--sobre-cedula);
+}
+
+.sidebar .on {
+  background: rgba(243, 239, 230, 0.14);
+  color: var(--sobre-cedula);
+}
+
+/* Sobre o papel (perfil) */
+.paper {
+  border: 1px solid var(--linha);
+  background: var(--papel);
+}
+
+.paper .option {
+  height: 38px;
+  padding: 0 14px;
+  color: var(--tinta-2);
+}
+
+.paper .option:hover {
+  color: var(--tinta);
+}
+
+.paper .on {
+  background: var(--cartao);
+  color: var(--tinta);
+  box-shadow: var(--sombra-1);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--cedula-2);
+  outline-offset: 1px;
+}

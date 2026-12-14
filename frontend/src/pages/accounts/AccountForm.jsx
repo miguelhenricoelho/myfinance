@@ -5,6 +5,8 @@ import Button from '../../components/Button/Button';
 import { ACCOUNT_TYPES } from '../../services/accounts/accounts';
 import { parseApiError } from '../../services/api/api';
 import { moneyToInput, parseMoneyInput } from '../../utils/format/format';
+import { BANKS, findBank, readableOn } from '../../utils/banks/banks';
+import { TYPE_ICONS } from './accountIcons';
 import styles from './Accounts.module.css';
 
 const empty = { name: '', type: 'checking', institution: '', initialBalance: '' };
@@ -64,6 +66,7 @@ export default function AccountForm({ open, account, onClose, onSave }) {
     >
       <form id="account-form" className={styles.form} onSubmit={submit} noValidate>
         {errors.form && <p className={styles.formError}>{errors.form}</p>}
+        <AccountPreview form={form} />
         <TextField label="Nome" placeholder="Ex.: Nubank, Carteira" value={form.name} onChange={update('name')} error={errors.name} />
         <div className={styles.row}>
           <TextField as="select" label="Tipo" value={form.type} onChange={update('type')} error={errors.type}>
@@ -79,8 +82,15 @@ export default function AccountForm({ open, account, onClose, onSave }) {
             value={form.institution}
             onChange={update('institution')}
             error={errors.institution}
+            list="bank-suggestions"
+            autoComplete="off"
             optional
           />
+          <datalist id="bank-suggestions">
+            {BANKS.map((bank) => (
+              <option key={bank.name} value={bank.name} />
+            ))}
+          </datalist>
         </div>
         <TextField
           label="Saldo inicial"
@@ -94,5 +104,24 @@ export default function AccountForm({ open, account, onClose, onSave }) {
         />
       </form>
     </Modal>
+  );
+}
+
+/** Como a conta vai aparecer: o quadrado ganha a cor do banco assim que o nome é reconhecido. */
+function AccountPreview({ form }) {
+  const bank = findBank(form.institution, form.name);
+  const Icon = TYPE_ICONS[form.type] || TYPE_ICONS.other;
+  const style = bank ? { background: bank.color, color: readableOn(bank.color) } : undefined;
+
+  return (
+    <div className={styles.preview} aria-live="polite">
+      <span className={styles.typeIc} style={style}>
+        <Icon size={19} strokeWidth={1.6} />
+      </span>
+      <div className={styles.previewText}>
+        <strong>{form.name.trim() || 'Nome da conta'}</strong>
+        <span>{bank ? `Cor do ${bank.name}` : 'Digite o banco para usar a cor dele'}</span>
+      </div>
+    </div>
   );
 }

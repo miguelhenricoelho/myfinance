@@ -55,6 +55,7 @@ const listTransactionsSchema = z
     status: z.enum(['pending', 'paid', 'received', 'canceled', 'overdue', 'settled']).optional(),
     accountId: emptyToUndefined(uuid('Conta')),
     categoryId: emptyToUndefined(uuid('Categoria')),
+    creditCardId: emptyToUndefined(uuid('Cartão')),
     from: emptyToUndefined(isoDate('Data inicial')),
     to: emptyToUndefined(isoDate('Data final')),
     q: emptyToUndefined(z.string().trim().max(80)),

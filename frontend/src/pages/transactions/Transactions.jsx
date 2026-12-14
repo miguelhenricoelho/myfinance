@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowDownLeft, ArrowUpRight, Ban, Check, ChevronLeft, ChevronRight, Pencil, Plus, Search, Trash2, Wallet } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowDownLeft, ArrowUpRight, Ban, Check, ChevronLeft, ChevronRight, CreditCard, Pencil, Plus, Repeat, Search, Trash2, Wallet } from 'lucide-react';
 import PageHeader from '../../components/PageHeader/PageHeader';
 import Button from '../../components/Button/Button';
 import Segmented from '../../components/Segmented/Segmented';
@@ -33,8 +33,10 @@ export default function Transactions() {
   const toast = useToast();
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [filters, setFilters] = useState({ type: '', status: '', accountId: '', categoryId: '' });
-  const [search, setSearch] = useState('');
-  const [q, setQ] = useState('');
+  // A busca rápida (Ctrl + K) abre a tela já filtrada pelo texto
+  const location = useLocation();
+  const [search, setSearch] = useState(() => location.state?.q || '');
+  const [q, setQ] = useState(() => location.state?.q || '');
   const [page, setPage] = useState(1);
 
   const [form, setForm] = useState(null); // { type } para criar | { transaction } para editar
@@ -249,7 +251,8 @@ export default function Transactions() {
                       <div className={styles.desc}>
                         <strong>{t.description}</strong>
                         <span>
-                          {t.category?.name} · {t.account?.name}
+                          {t.recurrenceId && <Repeat size={12} strokeWidth={2} className={styles.inlineIcon} aria-label="Recorrente" />}
+                          {t.category?.name} · {t.creditCard ? `Cartão ${t.creditCard.name}` : t.account?.name}
                           {t.dueDate && t.status === 'pending' && ` · vence ${formatDay(t.dueDate)}`}
                         </span>
                       </div>
@@ -258,13 +261,20 @@ export default function Transactions() {
                         {isIncome ? '+' : '−'} {formatMoney(t.amount).replace('R$ ', '')}
                       </b>
                       <div className={styles.rowActions}>
-                        {t.status === 'pending' && (
+                        {t.creditCard && !canceled && (
+                          // Parcela de cartão: é paga junto com a fatura
+                          <Link to={`/app/cartoes/${t.creditCard.id}`} className={styles.invoiceLink} title="Pagar pela fatura do cartão">
+                            <CreditCard size={15} strokeWidth={1.8} />
+                            Fatura
+                          </Link>
+                        )}
+                        {t.status === 'pending' && !t.creditCard && (
                           <button className={styles.settleBtn} onClick={() => setSettling(t)}>
                             <Check size={15} strokeWidth={2.2} />
                             {isIncome ? 'Receber' : 'Pagar'}
                           </button>
                         )}
-                        {!canceled && (
+                        {!canceled && !t.creditCard && (
                           <>
                             <button className={styles.icon} onClick={() => setForm({ transaction: t })} aria-label="Editar" title="Editar">
                               <Pencil size={16} strokeWidth={1.7} />

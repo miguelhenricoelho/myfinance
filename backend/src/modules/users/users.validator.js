@@ -7,6 +7,8 @@ const updateProfileSchema = z
     name: z.string().trim().min(2, { error: 'O nome precisa ter pelo menos 2 letras.' }).max(120).optional(),
     phone: nullableText(z.string().trim().regex(/^[0-9()+\-\s]{8,20}$/, { error: 'Telefone inválido.' })),
     birthDate: nullableText(isoDate('Data de nascimento')),
+    // Lembrete de contas a vencer por e-mail
+    notifyDueDates: z.boolean({ error: 'Valor inválido.' }).optional(),
   })
   .refine((data) => Object.keys(data).length > 0, { error: 'Nada para atualizar.' });
 

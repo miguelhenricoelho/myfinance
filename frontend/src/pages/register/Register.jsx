@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import AuthLayout from '../../layouts/AuthLayout/AuthLayout';
 import AuthShowcase from '../../components/AuthShowcase/AuthShowcase';
@@ -16,6 +16,7 @@ const strengthLabels = ['Muito curta', 'Fraca', 'Razoável', 'Boa', 'Forte'];
 
 export default function Register() {
   const { signUp } = useAuth();
+  const navigate = useNavigate();
 
   const [form, setForm] = useState({ name: '', email: '', password: '', phone: '', birthDate: '' });
   const [errors, setErrors] = useState({});
@@ -42,15 +43,21 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      await signUp({
+      const result = await signUp({
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
         phone: form.phone.trim() || undefined,
         birthDate: form.birthDate || undefined,
       });
+      // A conta só é ativada depois de confirmar o e-mail
+      if (result.verificationRequired) navigate('/confirme-seu-email', { replace: true, state: { email: result.email } });
     } catch (err) {
-      const { message, fields } = parseApiError(err);
+      const { message, fields, code } = parseApiError(err);
+      if (code === 'EMAIL_PENDING') {
+        navigate('/confirme-seu-email', { replace: true, state: { email: form.email.trim().toLowerCase(), resent: true } });
+        return;
+      }
       setErrors(fields);
       setFormError(Object.keys(fields).length ? '' : message);
       setSubmitting(false);

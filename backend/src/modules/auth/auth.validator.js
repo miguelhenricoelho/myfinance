@@ -38,4 +38,12 @@ const loginSchema = z.object({
   password: z.string({ error: 'Informe a senha.' }).min(1, { error: 'Informe a senha.' }).max(72),
 });
 
-module.exports = { registerSchema, loginSchema };
+const tokenSchema = z.object({
+  token: z.string({ error: 'Link inválido.' }).trim().min(20, { error: 'Link inválido.' }).max(200),
+});
+
+const emailOnlySchema = z.object({ email });
+
+const resetPasswordSchema = tokenSchema.extend({ password });
+
+module.exports = { registerSchema, loginSchema, tokenSchema, emailOnlySchema, resetPasswordSchema, password };

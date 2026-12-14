@@ -108,9 +108,9 @@ erDiagram
 - **IDs em UUID.** Não dá para adivinhar o ID de um registro de outro usuário trocando um número na URL.
 - **Movimentações não são editadas.** Um cancelamento gera uma movimentação de sentido oposto. Isso preserva o histórico completo.
 
-## Planejamento (Parte 4) e próxima versão
+## Planejamento (Parte 4) e melhorias
 
-Transferências, metas e orçamentos foram criados na Parte 4. Recorrências, cartões, compras, faturas e parcelas seguem modelados para uma próxima versão.
+Transferências, metas e orçamentos foram criados na Parte 4. Recorrências, cartões, compras, faturas, parcelas, confirmação de e-mail e recuperação de senha entraram como melhorias, também na `dev-4`.
 
 ```mermaid
 erDiagram
@@ -139,3 +139,14 @@ erDiagram
 - `financial_movements`: índice único `(transfer_id, account_id, type)`, para uma transferência nunca mexer duas vezes na mesma conta.
 - `financial_goals`: `target_amount > 0`; `goal_contributions`: `amount > 0` e tipo `deposit` ou `withdrawal`.
 - `budgets`: `month` entre 1 e 12 e um único orçamento por usuário, ano e mês; `budget_categories`: `limit_amount > 0` e uma linha por categoria em cada orçamento.
+
+### Constraints das melhorias
+
+- `credit_cards`: `credit_limit > 0` (RN045) e dias de fechamento e vencimento entre 1 e 31 (RN046).
+- `invoices`: uma fatura por cartão e mês (índice único `credit_card_id, reference_year, reference_month`).
+- `purchases`: `total_amount > 0` (RN052) e de 1 a 48 parcelas (RN053).
+- `installments`: `amount > 0` e uma parcela por número em cada compra. Cada parcela aponta para a fatura (RN055) e para o lançamento de despesa que a representa.
+- `financial_movements`: índice único `(invoice_id, type)` — a fatura só é paga uma vez.
+- `transactions`: colunas `credit_card_id` e `recurrence_id`; índice único `(recurrence_id, competence_date)` (RN041).
+- `recurring_expenses`: `amount > 0` e `end_date >= start_date`.
+- `users`: situação `pending` (aguardando confirmação do e-mail), `email_verified_at`, `notify_due_dates`. `email_verifications` e `password_resets` guardam só o SHA-256 do token.

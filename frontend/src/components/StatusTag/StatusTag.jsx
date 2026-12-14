@@ -9,6 +9,10 @@ const LABELS = {
   active: 'Ativa',
   inactive: 'Inativa',
   default: 'Padrão',
+  open: 'Aberta',
+  closed: 'Fechada',
+  paused: 'Pausada',
+  ended: 'Encerrada',
 };
 
 export default function StatusTag({ status, label }) {

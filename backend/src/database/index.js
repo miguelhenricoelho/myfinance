@@ -15,6 +15,9 @@ const models = {
   Transfer: require('../modules/transfers/transfers.model')(sequelize),
   ...require('../modules/goals/goals.model')(sequelize),
   ...require('../modules/budgets/budgets.model')(sequelize),
+  ...require('../modules/credit-cards/credit-cards.model')(sequelize),
+  RecurringExpense: require('../modules/recurrences/recurrences.model')(sequelize),
+  ...require('../modules/auth/tokens.model')(sequelize),
 };
 
 Object.values(models).forEach((model) => model.associate?.(models));

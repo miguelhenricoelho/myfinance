@@ -6,6 +6,8 @@ class Transaction extends Model {
     Transaction.belongsTo(models.Account, { foreignKey: 'accountId', as: 'account' });
     Transaction.belongsTo(models.Category, { foreignKey: 'categoryId', as: 'category' });
     Transaction.hasMany(models.FinancialMovement, { foreignKey: 'transactionId', as: 'movements' });
+    Transaction.belongsTo(models.CreditCard, { foreignKey: 'creditCardId', as: 'creditCard' });
+    Transaction.belongsTo(models.RecurringExpense, { foreignKey: 'recurrenceId', as: 'recurrence' });
   }
 }
 
@@ -28,6 +30,10 @@ module.exports = (sequelize) => {
         defaultValue: 'pending',
       },
       notes: { type: DataTypes.TEXT, allowNull: true },
+      // Parcela de compra no cartão: só muda pela fatura (RN051)
+      creditCardId: { type: DataTypes.UUID, allowNull: true },
+      // Ocorrência gerada por uma despesa recorrente (RN040)
+      recurrenceId: { type: DataTypes.UUID, allowNull: true },
     },
     { sequelize, modelName: 'Transaction', tableName: 'transactions', underscored: true },
   );

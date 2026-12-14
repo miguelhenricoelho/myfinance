@@ -18,6 +18,12 @@
   --cedula-tint: #dce7df;
   --sobre-cedula: #f3efe6;
 
+  /* Botão principal e campos (mudam no tema escuro) */
+  --acao: #0e3b2e;
+  --acao-2: #1f5a45;
+  --sobre-acao: #f3efe6;
+  --campo: #ffffff;
+
   /* Semântica */
   --receita: #3f7d5c;
   --receita-tint: #e1ece3;
@@ -48,24 +54,40 @@
   color-scheme: light;
 }
 
-/* Tema escuro pronto para a Parte 3 */
+/*
+ * Tema escuro: o "caderno à noite". Verde-cédula bem escuro no fundo e papel creme no texto.
+ * Aplicado por [data-theme='dark'] no <html> (escolha da pessoa ou do sistema).
+ */
 [data-theme='dark'] {
-  --papel: #121311;
-  --papel-2: #0c0d0b;
-  --cartao: #1a1b18;
-  --linha: #2b2c27;
-  --linha-forte: #3a3b35;
+  --papel: #0f1311;
+  --papel-2: #0a0d0c;
+  --cartao: #161b18;
+  --campo: #1c221f;
+  --linha: #262d29;
+  --linha-forte: #38423c;
   --tinta: #ece7dc;
-  --tinta-2: #a9a397;
-  --tinta-3: #75705f;
-  --cedula: #0b2a21;
+  --tinta-2: #b3ad9f;
+  --tinta-3: #858073;
+  --cedula: #123a2d;
   --cedula-2: #9fd1b3;
-  --cedula-tint: #1c2e26;
+  --cedula-tint: #17291f;
+  --sobre-cedula: #f3efe6;
+  --acao: #9fd1b3;
+  --acao-2: #bfe3cd;
+  --sobre-acao: #0b2a21;
   --receita: #7dbb96;
-  --receita-tint: #1b2b22;
-  --despesa: #e08a66;
-  --despesa-tint: #33221a;
-  --ambar: #d9ae5a;
-  --ambar-tint: #2e2717;
+  --receita-tint: #15241b;
+  --despesa: #e59573;
+  --despesa-tint: #2d1d16;
+  --ambar: #dcb260;
+  --ambar-tint: #2a2314;
+  --sombra-1: 0 1px 0 rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --sombra-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
+}
+
+/* Troca de tema suave, sem animar o resto da página */
+.theme-switching,
+.theme-switching * {
+  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease !important;
 }

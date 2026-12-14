@@ -1,6 +1,20 @@
 const request = require('supertest');
 const app = require('../src/app');
-const { User, Account, Category, Transaction, FinancialMovement, Transfer, FinancialGoal, Budget } = require('../src/database');
+const {
+  User,
+  Account,
+  Category,
+  Transaction,
+  FinancialMovement,
+  Transfer,
+  FinancialGoal,
+  Budget,
+  CreditCard,
+  Invoice,
+  Purchase,
+  Installment,
+  RecurringExpense,
+} = require('../src/database');
 
 const api = request(app);
 
@@ -10,7 +24,12 @@ const cleanDatabase = async () => {
   await Transfer.destroy({ where: {} });
   await FinancialGoal.destroy({ where: {} });
   await Budget.destroy({ where: {} });
+  await Installment.destroy({ where: {} });
+  await Purchase.destroy({ where: {} });
+  await Invoice.destroy({ where: {} });
   await Transaction.destroy({ where: {} });
+  await CreditCard.destroy({ where: {} });
+  await RecurringExpense.destroy({ where: {} });
   await Account.destroy({ where: {} });
   await Category.destroy({ where: { isDefault: false } });
   await User.destroy({ where: {} });
@@ -31,6 +50,7 @@ const signUp = async (data = {}) => {
 
   return {
     user: res.body.user,
+    token: res.body.token,
     get: (url) => api.get(url).set(auth),
     post: (url, body) => api.post(url).set(auth).send(body),
     put: (url, body) => api.put(url).set(auth).send(body),

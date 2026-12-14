@@ -44,7 +44,8 @@ api.interceptors.response.use(
     const status = error.response?.status;
     const code = error.response?.data?.error?.code;
     const sessionEnded = status === 401 || code === 'ACCOUNT_INACTIVE';
-    const isAuthAttempt = /\/auth\/(login|register)$/.test(error.config?.url || '');
+    // Login, cadastro e os links do e-mail tratam os próprios erros
+    const isAuthAttempt = /^\/?auth\/(?!me$)/.test(error.config?.url || '');
 
     if (sessionEnded && !isAuthAttempt) {
       window.dispatchEvent(new CustomEvent('myfinance:session-ended', { detail: { code } }));
@@ -61,7 +62,7 @@ export const parseApiError = (error) => {
       fields: {},
     };
   }
-  const { message, details = [] } = error.response.data?.error || {};
+  const { message, code, details = [] } = error.response.data?.error || {};
   const fields = Object.fromEntries(details.map((d) => [d.field, d.message]));
-  return { message: message || 'Algo deu errado. Tente novamente.', fields };
+  return { message: message || 'Algo deu errado. Tente novamente.', fields, code, status: error.response.status };
 };

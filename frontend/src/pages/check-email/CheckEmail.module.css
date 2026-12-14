@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 22px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--cartao);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tinta-2);
+  animation: rise 500ms var(--ease-out) both;
+}
+
+.card strong {
+  color: var(--tinta);
+  word-break: break-all;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--cedula-tint);
+  color: var(--cedula-2);
+}
+
+.hint {
+  font-size: 13.5px;
+  color: var(--tinta-3);
+}
+
+.sent {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--receita);
+  text-align: center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

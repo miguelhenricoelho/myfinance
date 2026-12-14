@@ -53,12 +53,23 @@ export function AuthProvider({ children }) {
     [startSession],
   );
 
+  // Com a confirmação por e-mail ligada, o cadastro não abre sessão: devolve { verificationRequired, email }
   const signUp = useCallback(
     async (payload) => {
       const { data } = await api.post('/auth/register', payload);
+      if (data.verificationRequired) return data;
       setIsNewUser(true);
       startSession(data);
-      return data.user;
+      return data;
+    },
+    [startSession],
+  );
+
+  // Sessão vinda dos links do e-mail (confirmar cadastro, redefinir senha)
+  const acceptSession = useCallback(
+    (data, { welcome = false } = {}) => {
+      setIsNewUser(welcome);
+      startSession(data);
     },
     [startSession],
   );
@@ -76,8 +87,9 @@ export function AuthProvider({ children }) {
       signUp,
       signOut,
       updateUser,
+      acceptSession,
     }),
-    [user, status, isNewUser, signIn, signUp, signOut, updateUser],
+    [user, status, isNewUser, signIn, signUp, signOut, updateUser, acceptSession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

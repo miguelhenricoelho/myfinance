@@ -26,4 +26,17 @@ const changePasswordSchema = z
     path: ['newPassword'],
   });
 
-module.exports = { updateProfileSchema, changePasswordSchema };
+const passwordField = z.string({ error: 'Informe sua senha.' }).min(1, { error: 'Informe sua senha.' });
+
+const changeEmailSchema = z.object({
+  email: z
+    .string({ error: 'Informe o novo e-mail.' })
+    .trim()
+    .toLowerCase()
+    .pipe(z.email({ error: 'E-mail inválido.' }).max(160)),
+  password: passwordField,
+});
+
+const deleteAccountSchema = z.object({ password: passwordField });
+
+module.exports = { updateProfileSchema, changePasswordSchema, changeEmailSchema, deleteAccountSchema };

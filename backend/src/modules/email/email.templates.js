@@ -47,6 +47,18 @@ const verifyEmail = ({ name, url }) => ({
   text: `${firstName(name)}, confirme seu cadastro no MyFinance abrindo este link (vale por 24 horas):\n${url}\n\nSe você não pediu esta conta, ignore este e-mail.`,
 });
 
+const changeEmail = ({ name, newEmail, url }) => ({
+  subject: 'Confirme seu novo e-mail no MyFinance',
+  html: layout({
+    preheader: 'Confirme o endereço novo da sua conta.',
+    title: 'Confirme seu novo e-mail',
+    body: `${firstName(name)}, você pediu para trocar o e-mail da sua conta para ${newEmail}. Confirme no botão abaixo para passar a entrar com ele.`,
+    button: { label: 'Confirmar novo e-mail', url },
+    footnote: 'O link vale por 24 horas. Até a confirmação, o e-mail antigo continua sendo o seu login.',
+  }),
+  text: `${firstName(name)}, confirme o novo e-mail da sua conta MyFinance (${newEmail}) abrindo este link (vale por 24 horas):\n${url}`,
+});
+
 const resetPassword = ({ name, url }) => ({
   subject: 'Redefinir sua senha do MyFinance',
   html: layout({
@@ -91,4 +103,4 @@ const dueReminder = ({ name, items, url }) => {
   };
 };
 
-module.exports = { verifyEmail, resetPassword, dueReminder };
+module.exports = { verifyEmail, changeEmail, resetPassword, dueReminder };

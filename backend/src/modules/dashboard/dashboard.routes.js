@@ -10,6 +10,7 @@ router.get('/monthly-comparison', validate(seriesSchema, 'query'), controller.mo
 router.get('/expenses-by-category', validate(monthSchema, 'query'), controller.expensesByCategory);
 router.get('/cash-flow', validate(seriesSchema, 'query'), controller.cashFlow);
 router.get('/recent-transactions', validate(limitSchema, 'query'), controller.recentTransactions);
+router.get('/onboarding', controller.onboarding);
 router.get('/upcoming', validate(limitSchema, 'query'), controller.upcoming);
 
 module.exports = router;

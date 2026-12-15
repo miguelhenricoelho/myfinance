@@ -15,6 +15,7 @@ const creditCardRoutes = require('./modules/credit-cards/credit-cards.routes');
 const recurrenceRoutes = require('./modules/recurrences/recurrences.routes');
 const searchRoutes = require('./modules/search/search.routes');
 const adminRoutes = require('./modules/admin/admin.routes');
+const notificationRoutes = require('./modules/notifications/notifications.routes');
 
 const router = Router();
 
@@ -51,6 +52,7 @@ router.use('/invoices', authenticate, creditCardRoutes.invoices);
 router.use('/purchases', authenticate, creditCardRoutes.purchases);
 router.use('/recurrences', authenticate, recurrenceRoutes);
 router.use('/search', authenticate, searchRoutes);
+router.use('/notifications', authenticate, notificationRoutes);
 
 // Área administrativa: exige estar logado e ter o perfil admin
 router.use('/admin', authenticate, adminRoutes);

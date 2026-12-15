@@ -24,8 +24,8 @@ export default function ConfirmEmail() {
     api
       .post('/auth/verify-email', { token })
       .then(({ data }) => {
-        acceptSession(data, { welcome: true });
-        navigate('/app', { replace: true });
+        acceptSession(data, { welcome: !data.emailChanged });
+        navigate(data.emailChanged ? '/app/perfil' : '/app', { replace: true });
       })
       .catch((err) => setError(parseApiError(err).message));
   }, [token, acceptSession, navigate]);
@@ -36,7 +36,7 @@ export default function ConfirmEmail() {
       {!error ? (
         <div className={styles.box} role="status">
           <span className={styles.spinner} aria-hidden="true" />
-          <h1>Confirmando seu cadastro…</h1>
+          <h1>Confirmando seu e-mail…</h1>
         </div>
       ) : (
         <div className={styles.box}>

@@ -13,7 +13,6 @@ import { useAuth } from '../../contexts/auth/useAuth';
 import { useResource } from '../../hooks/useResource/useResource';
 import { dashboardApi } from '../../services/dashboard/dashboard';
 import { accountsApi } from '../../services/accounts/accounts';
-import { transactionsApi } from '../../services/transactions/transactions';
 import { formatDay, formatMoney, monthLabel } from '../../utils/format/format';
 import styles from './Dashboard.module.css';
 
@@ -27,12 +26,25 @@ const greeting = () => {
 
 // Progresso dos primeiros passos (não depende do mês)
 const loadSteps = async () => {
-  const [accounts, anyTransaction, anySettled] = await Promise.all([
-    accountsApi.list({ status: 'active' }),
-    transactionsApi.list({ limit: 1 }),
-    transactionsApi.list({ status: 'settled', limit: 1 }),
-  ]);
-  return { accounts: accounts.items, hasTransactions: anyTransaction.total > 0, hasSettled: anySettled.total > 0 };
+  const [accounts, onboarding] = await Promise.all([accountsApi.list({ status: 'active' }), dashboardApi.onboarding()]);
+  return { accounts: accounts.items, done: onboarding.steps };
+};
+
+const STEPS = [
+  { key: 'account', title: 'Cadastrar suas contas', text: 'Conta corrente, poupança, carteira: cada uma com o saldo de hoje.', to: '/app/contas' },
+  { key: 'transaction', title: 'Registrar receitas e despesas', text: 'Com categoria, conta e vencimento.', to: '/app/lancamentos' },
+  { key: 'settled', title: 'Pagar ou receber um lançamento', text: 'É nesse momento que o saldo da conta muda.', to: '/app/lancamentos' },
+  { key: 'budget', title: 'Definir um orçamento', text: 'Um limite por categoria. O MyFinance avisa aos 80%.', to: '/app/orcamentos' },
+  { key: 'goal', title: 'Criar uma meta', text: 'Viagem, reserva, notebook: acompanhe quanto falta.', to: '/app/metas' },
+];
+
+const hideKey = (userId) => `myfinance:onboarding:hidden:${userId}`;
+const wasHidden = (userId) => {
+  try {
+    return localStorage.getItem(hideKey(userId)) === '1';
+  } catch {
+    return false;
+  }
 };
 
 const loadLists = async () => {
@@ -68,13 +80,20 @@ export default function Dashboard() {
   const summary = data?.summary;
   const accounts = steps?.accounts ?? [];
 
-  const stepList = [
-    { title: 'Cadastrar suas contas financeiras', text: 'Conta corrente, poupança, carteira: cada uma com o saldo de hoje.', done: accounts.length > 0, to: '/app/contas' },
-    { title: 'Registrar as primeiras receitas e despesas', text: 'Com categoria, conta e vencimento.', done: Boolean(steps?.hasTransactions), to: '/app/lancamentos' },
-    { title: 'Pagar ou receber um lançamento', text: 'É nesse momento que o saldo da conta muda.', done: Boolean(steps?.hasSettled), to: '/app/lancamentos' },
-  ];
+  const stepList = STEPS.map((step) => ({ ...step, done: Boolean(steps?.done?.[step.key]) }));
   const doneCount = stepList.filter((s) => s.done).length;
-  const showSteps = steps && doneCount < 3;
+  const nextStep = stepList.find((s) => !s.done);
+  const [stepsHidden, setStepsHidden] = useState(() => wasHidden(user?.id));
+  const showSteps = steps && !stepsHidden && doneCount < STEPS.length;
+
+  const hideSteps = () => {
+    setStepsHidden(true);
+    try {
+      localStorage.setItem(hideKey(user?.id), '1');
+    } catch {
+      /* sem armazenamento: esconde só nesta visita */
+    }
+  };
 
   const kpis = [
     { key: 'income', label: 'Receitas recebidas', tone: 'receita', value: summary?.income.realized, foot: 'A receber', footValue: summary?.income.pending },
@@ -166,14 +185,21 @@ export default function Dashboard() {
         <article className={`${styles.card} ${styles.onboarding}`}>
           <div className={styles.cardHead}>
             <h2>Primeiros passos</h2>
-            <span className={`${styles.progress} num`}>{doneCount} de 3</span>
+            <div className={styles.stepsTools}>
+              <span className={`${styles.progress} num`}>
+                {doneCount} de {STEPS.length}
+              </span>
+              <button type="button" className={styles.hideSteps} onClick={hideSteps}>
+                Ocultar
+              </button>
+            </div>
           </div>
           <div className={styles.bar} aria-hidden="true">
-            <i style={{ width: `${(doneCount / 3) * 100}%` }} />
+            <i style={{ width: `${(doneCount / STEPS.length) * 100}%` }} />
           </div>
           <ol className={styles.steps}>
             {stepList.map((step, i) => (
-              <li key={step.title} className={step.done ? styles.done : ''}>
+              <li key={step.key} className={`${step.done ? styles.done : ''} ${step === nextStep ? styles.next : ''}`}>
                 <span className={styles.bullet}>{step.done ? <Check size={14} strokeWidth={2.6} /> : i + 1}</span>
                 <div>
                   <strong>{step.title}</strong>

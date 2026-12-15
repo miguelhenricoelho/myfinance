@@ -10,13 +10,15 @@
 
 .face {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: 100%;
+  max-width: 340px;
   aspect-ratio: 1.586;
-  padding: 22px 24px 20px;
+  padding: 18px 20px 16px;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 18px;
   background:
     radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, white 22%, transparent), transparent 55%),
     radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, black 28%, transparent), transparent 60%),
@@ -25,18 +27,45 @@
   text-align: left;
   box-shadow:
     0 1px 0 color-mix(in srgb, white 25%, transparent) inset,
-    0 24px 44px -24px color-mix(in srgb, var(--card) 70%, black);
+    0 0 0 1px color-mix(in srgb, white 8%, transparent) inset,
+    0 18px 34px -20px color-mix(in srgb, var(--card) 70%, black);
   transition:
     transform 420ms var(--ease-out),
     box-shadow 420ms var(--ease-out);
 }
 
-/* Linhas finas, como a trama de um cartão de verdade */
+/* Trama fina, como a de um cartão de verdade */
 .face::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(115deg, transparent 0 14px, color-mix(in srgb, white 5%, transparent) 14px 15px);
+  z-index: -1;
+  background: repeating-linear-gradient(115deg, transparent 0 11px, color-mix(in srgb, white 4%, transparent) 11px 12px);
+  pointer-events: none;
+}
+
+/* Anéis concêntricos no canto, no lugar da arte do banco */
+.faceRings {
+  position: absolute;
+  right: -70px;
+  bottom: -90px;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 13px, color-mix(in srgb, var(--ink) 9%, transparent) 13px 14px);
+  mask-image: radial-gradient(circle, black 30%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Brilho que atravessa o cartão ao passar o mouse */
+.faceShine {
+  position: absolute;
+  inset: -40% -60%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, white 16%, transparent) 50%, transparent 60%);
+  transform: translateX(-60%);
+  transition: transform 900ms var(--ease-out);
   pointer-events: none;
 }
 
@@ -48,7 +77,12 @@ button.face:hover {
   transform: translateY(-4px) rotate(-0.6deg);
   box-shadow:
     0 1px 0 color-mix(in srgb, white 25%, transparent) inset,
-    0 34px 54px -26px color-mix(in srgb, var(--card) 75%, black);
+    0 0 0 1px color-mix(in srgb, white 8%, transparent) inset,
+    0 28px 44px -24px color-mix(in srgb, var(--card) 75%, black);
+}
+
+button.face:hover .faceShine {
+  transform: translateX(60%);
 }
 
 button.face:focus-visible {
@@ -63,38 +97,86 @@ button.face:focus-visible {
 
 .faceTop {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 }
 
 .faceBank {
+  display: flex;
+  flex-direction: column;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  opacity: 0.85;
+  line-height: 1.2;
+}
+
+.faceBank small {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Selo do MyFinance */
+.faceSeal {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.faceChipRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chip {
+  position: relative;
+  width: 34px;
+  height: 25px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.18) 32% 35%, transparent 35% 65%, rgba(0, 0, 0, 0.18) 65% 68%, transparent 68%),
+    linear-gradient(0deg, transparent 47%, rgba(0, 0, 0, 0.18) 47% 53%, transparent 53%),
+    linear-gradient(135deg, #f4dc9a, #c99c3c 60%, #e6c374);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .contactless {
   transform: rotate(90deg);
-  opacity: 0.7;
-}
-
-.chip {
-  width: 38px;
-  height: 28px;
-  margin-top: 14px;
-  border-radius: 7px;
-  background:
-    linear-gradient(90deg, transparent 45%, rgba(0, 0, 0, 0.16) 45% 55%, transparent 55%),
-    linear-gradient(0deg, transparent 45%, rgba(0, 0, 0, 0.16) 45% 55%, transparent 55%),
-    linear-gradient(135deg, #f1d58d, #c99c3c);
+  opacity: 0.65;
 }
 
 .faceName {
   margin-top: auto;
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 21px;
   line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nome gravado em relevo */
+.faceHolder {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, black 30%, transparent),
+    0 -1px 0 color-mix(in srgb, white 20%, transparent);
+  opacity: 0.8;
 }
 
 .faceBottom {
@@ -107,23 +189,33 @@ button.face:focus-visible {
 
 .faceBottom small {
   display: block;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .faceBottom b {
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 
 .faceDays {
-  font-size: 11.5px;
-  line-height: 1.35;
-  text-align: right;
-  opacity: 0.75;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  align-items: end;
+  column-gap: 8px;
+  text-align: center;
+}
+
+.faceDays i {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  width: 1px;
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 .faceBar {
@@ -131,8 +223,8 @@ button.face:focus-visible {
   right: 0;
   bottom: 0;
   left: 0;
-  height: 4px;
-  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  height: 3px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
 }
 
 .faceBar i {
@@ -144,17 +236,26 @@ button.face:focus-visible {
   animation: grow 900ms var(--ease-out) 200ms both;
 }
 
-.sm .faceName {
-  font-size: 21px;
+.sm {
+  max-width: 280px;
+  padding: 15px 17px 13px;
+  border-radius: 15px;
 }
 
-.sm {
-  padding: 18px 20px 16px;
-  border-radius: 18px;
+.sm .faceName {
+  font-size: 18px;
+}
+
+.sm .faceHolder {
+  display: none;
+}
+
+.lg {
+  max-width: 400px;
 }
 
 .lg .faceName {
-  font-size: 30px;
+  font-size: 25px;
 }
 
 /* ---------- Lista ---------- */
@@ -198,7 +299,7 @@ button.face:focus-visible {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
   gap: 22px;
 }
 

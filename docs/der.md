@@ -149,4 +149,4 @@ erDiagram
 - `financial_movements`: índice único `(invoice_id, type)` — a fatura só é paga uma vez.
 - `transactions`: colunas `credit_card_id` e `recurrence_id`; índice único `(recurrence_id, competence_date)` (RN041).
 - `recurring_expenses`: `amount > 0` e `end_date >= start_date`.
-- `users`: situação `pending` (aguardando confirmação do e-mail), `email_verified_at`, `notify_due_dates`. `email_verifications` e `password_resets` guardam só o SHA-256 do token.
+- `users`: situação `pending` (aguardando confirmação do e-mail), `email_verified_at`, `notify_due_dates`. `email_verifications` e `password_resets` guardam só o SHA-256 do token; na troca de e-mail, `email_verifications.new_email` guarda o endereço novo até a confirmação.

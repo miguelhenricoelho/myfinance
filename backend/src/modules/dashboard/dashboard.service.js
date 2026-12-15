@@ -1,5 +1,5 @@
 const { QueryTypes, Op } = require('sequelize');
-const { sequelize, Transaction, FinancialMovement, Account, Category } = require('../../database');
+const { sequelize, Transaction, FinancialMovement, Account, Category, Budget, FinancialGoal } = require('../../database');
 const { toCents, centsToNumber } = require('../../utils/money');
 const { today, monthRange, addDays } = require('../../utils/dates');
 const accountsService = require('../accounts/accounts.service');
@@ -212,4 +212,17 @@ const upcoming = async (userId, { limit }) => {
   return items.sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, limit);
 };
 
-module.exports = { summary, monthlyComparison, expensesByCategory, balanceEvolution, recentMovements, upcoming, lastMonths };
+/** Primeiros passos: o que a pessoa já fez desde o cadastro. */
+const onboarding = async (userId) => {
+  const [accounts, transactions, settled, budgets, goals] = await Promise.all([
+    Account.count({ where: { userId } }),
+    Transaction.count({ where: { userId } }),
+    Transaction.count({ where: { userId, status: { [Op.in]: ['paid', 'received'] } } }),
+    Budget.count({ where: { userId } }),
+    FinancialGoal.count({ where: { userId } }),
+  ]);
+  const steps = { account: accounts > 0, transaction: transactions > 0, settled: settled > 0, budget: budgets > 0, goal: goals > 0 };
+  return { steps, done: Object.values(steps).filter(Boolean).length, total: Object.keys(steps).length };
+};
+
+module.exports = { onboarding, summary, monthlyComparison, expensesByCategory, balanceEvolution, recentMovements, upcoming, lastMonths };

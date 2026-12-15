@@ -111,11 +111,11 @@ export default function AccountForm({ open, account, onClose, onSave }) {
 function AccountPreview({ form }) {
   const bank = findBank(form.institution, form.name);
   const Icon = TYPE_ICONS[form.type] || TYPE_ICONS.other;
-  const style = bank ? { background: bank.color, color: readableOn(bank.color) } : undefined;
+  const style = bank ? { '--banco': bank.color, '--sobre-banco': readableOn(bank.color) } : undefined;
 
   return (
-    <div className={styles.preview} aria-live="polite">
-      <span className={styles.typeIc} style={style}>
+    <div className={`${styles.preview} ${bank ? styles.cardBank : ''}`} style={style} aria-live="polite">
+      <span className={styles.typeIc}>
         <Icon size={19} strokeWidth={1.6} />
       </span>
       <div className={styles.previewText}>

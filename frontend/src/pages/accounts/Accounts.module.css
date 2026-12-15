@@ -89,8 +89,31 @@
   background: var(--papel);
 }
 
-.preview .typeIc[style] {
-  transform: scale(1.04);
+/* Conta de banco reconhecido: o cartão inteiro ganha a cor do banco.
+   As variáveis de tinta são trocadas aqui dentro, então valores e textos se ajustam sozinhos. */
+.cardBank {
+  --tinta: var(--sobre-banco);
+  --tinta-2: color-mix(in srgb, var(--sobre-banco) 82%, transparent);
+  --tinta-3: color-mix(in srgb, var(--sobre-banco) 64%, transparent);
+  --linha: color-mix(in srgb, var(--sobre-banco) 16%, transparent);
+  --linha-forte: color-mix(in srgb, var(--sobre-banco) 30%, transparent);
+  --papel-2: color-mix(in srgb, var(--sobre-banco) 12%, transparent);
+  border-color: transparent;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, white 18%, transparent), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, black 22%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--banco), color-mix(in srgb, var(--banco) 74%, black));
+  color: var(--tinta);
+}
+
+.card.cardBank:hover {
+  border-color: transparent;
+  box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--banco) 75%, black);
+}
+
+.cardBank .cardActions .danger:hover {
+  background: var(--papel-2);
+  color: var(--tinta);
 }
 
 .previewText {

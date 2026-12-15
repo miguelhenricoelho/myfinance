@@ -226,6 +226,10 @@ Despesas recorrentes, cartões de crédito e compras parceladas são diferenciai
 | Recuperação de senha | Link por e-mail que vale 1 hora e uma única vez. A resposta é a mesma exista o e-mail ou não. |
 | Lembrete de vencimento | Um e-mail por dia, a partir das 8h, com as contas e faturas que vencem hoje ou amanhã. Pode ser desligado no perfil. |
 | Tema claro, escuro e automático | Escolha salva no navegador; o automático segue o sistema. |
-| Cor do banco | O ícone da conta e o cartão ganham a cor do banco reconhecido pelo nome. |
 | Painel administrativo | Indicadores, usuários (ativar e desativar) e categorias padrão, sem acesso a valores ou lançamentos (seção 3.2). |
 | Busca rápida (Ctrl + K) | Procura telas, lançamentos, contas, cartões, metas, recorrências e categorias do usuário. |
+| Troca de e-mail | No perfil, com a senha. Com envio de e-mail ligado, o novo endereço só vale depois do link de confirmação. |
+| Exportar e excluir a conta (LGPD, seção 7.5) | O perfil baixa todos os dados em JSON e exclui a conta com tudo dela numa única transação, pedindo a senha. |
+| Avisos (sininho) | Contas vencidas ou para amanhã, faturas, orçamento a partir de 80% (RN072, RN073) e metas concluídas. O "lido" fica no navegador. |
+| Primeiros passos | Na visão geral, 5 passos para quem acabou de chegar, com o próximo em destaque. Some quando tudo é feito ou ao ocultar. |
+| Cor do banco | O cartão da conta ganha a cor do banco reconhecido pelo nome. |

@@ -3,8 +3,8 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, Search, X } from 'lucide-react';
 import Logo from '../../components/Logo/Logo';
 import { useAuth } from '../../contexts/auth/useAuth';
-import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
 import CommandPalette from '../../components/CommandPalette/CommandPalette';
+import Notifications from '../../components/Notifications/Notifications';
 import { adminNavigation, extraPages, navigation } from './navigation';
 import styles from './AppLayout.module.css';
 
@@ -17,11 +17,24 @@ const initials = (name = '') =>
     .map((part) => part[0].toUpperCase())
     .join('');
 
+/** Acompanha uma media query (o sininho fica na barra lateral no computador e no topo no celular). */
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const list = window.matchMedia(query);
+    const onChange = (e) => setMatches(e.matches);
+    list.addEventListener('change', onChange);
+    return () => list.removeEventListener('change', onChange);
+  }, [query]);
+  return matches;
+}
+
 export default function AppLayout() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
+  const isMobile = useMediaQuery('(max-width: 960px)');
 
   const groups = useMemo(() => (user?.role === 'admin' ? [...navigation, adminNavigation] : navigation), [user?.role]);
   const pages = useMemo(() => [...groups.flatMap((g) => g.items), ...extraPages], [groups]);
@@ -55,6 +68,7 @@ export default function AppLayout() {
       <header className={styles.topbar}>
         <Logo to="/app" />
         <div className={styles.topActions}>
+          {isMobile && <Notifications userId={user?.id} tone="topbar" />}
           <button className={styles.menuBtn} onClick={() => setSearching(true)} aria-label="Buscar">
             <Search size={20} strokeWidth={1.7} />
           </button>
@@ -74,18 +88,20 @@ export default function AppLayout() {
           </button>
         </div>
 
-        <button
-          type="button"
-          className={styles.searchBtn}
-          onClick={() => {
-            setOpen(false);
-            setSearching(true);
-          }}
-        >
-          <Search size={16} strokeWidth={1.8} aria-hidden="true" />
-          <span>Buscar</span>
-          <kbd>Ctrl K</kbd>
-        </button>
+        <div className={styles.tools}>
+          <button
+            type="button"
+            className={styles.searchBtn}
+            onClick={() => {
+              setOpen(false);
+              setSearching(true);
+            }}
+          >
+            <Search size={16} strokeWidth={1.8} aria-hidden="true" />
+            <span>Buscar</span>
+          </button>
+          {!isMobile && <Notifications userId={user?.id} />}
+        </div>
 
         <nav className={styles.nav}>
           {groups.map((group) => (
@@ -106,11 +122,6 @@ export default function AppLayout() {
             </div>
           ))}
         </nav>
-
-        <div className={styles.theme}>
-          <span>Tema</span>
-          <ThemeToggle tone="sidebar" />
-        </div>
 
         <div className={styles.me}>
           <NavLink

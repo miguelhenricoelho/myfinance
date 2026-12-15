@@ -129,3 +129,91 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* E-mail com o botão de alterar ao lado */
+.emailRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 10px;
+}
+
+.emailRow > button {
+  margin-top: 27px;
+  height: 50px;
+}
+
+.dangerGhost {
+  color: var(--despesa);
+}
+
+.dangerGhost:hover:not(:disabled) {
+  background: var(--despesa-tint);
+  color: var(--despesa);
+}
+
+.dangerBtn {
+  background: var(--despesa);
+}
+
+.dangerBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--despesa) 82%, black);
+}
+
+/* Janelas de e-mail e exclusão */
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.current {
+  font-size: 13.5px;
+  color: var(--tinta-3);
+}
+
+.current b {
+  display: block;
+  margin-top: 2px;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.warning {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--despesa-tint);
+  color: var(--despesa);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.goes {
+  display: grid;
+  gap: 6px;
+  padding-left: 2px;
+  font-size: 14px;
+  color: var(--tinta-2);
+  list-style: none;
+}
+
+.goes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.goes li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--despesa);
+}

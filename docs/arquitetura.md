@@ -127,6 +127,9 @@ Todas as rotas, menos `/health` e as de `/auth/register` e `/auth/login`, exigem
 | GET | `/api/users/profile` | Consultar perfil |
 | PUT | `/api/users/profile` | Atualizar nome, telefone, nascimento e o lembrete por e-mail |
 | PUT | `/api/users/password` | Trocar a senha (confere a atual) |
+| PUT | `/api/users/email` | Trocar o e-mail (pede a senha). Com envio de e-mail ligado, responde 202 e só troca depois do link mandado ao endereço novo |
+| GET | `/api/users/export` | Baixar todos os próprios dados em JSON (LGPD) |
+| DELETE | `/api/users/account` | Excluir a conta e todos os dados numa única transação (pede a senha; admin não se exclui) |
 
 ### Contas
 
@@ -250,6 +253,8 @@ As ocorrências são lançadas como despesas pendentes 30 dias antes da data. A 
 | Método | Endpoint | Descrição |
 |---|---|---|
 | GET | `/api/search?q=` | Busca rápida em tudo que é do usuário |
+| GET | `/api/notifications` | Avisos do sininho: contas vencidas ou para amanhã, faturas, orçamento a partir de 80% e metas concluídas |
+| GET | `/api/dashboard/onboarding` | Primeiros passos já feitos (conta, lançamento, pagamento, orçamento e meta) |
 | GET | `/api/admin/stats` | Indicadores da plataforma (só contagens) |
 | GET | `/api/admin/users` | Usuários, com busca e filtro de situação |
 | PATCH | `/api/admin/users/:id/status` | Ativa ou desativa (RN007) |

@@ -12,4 +12,6 @@ const cashFlow = async (req, res) => res.json({ items: await service.balanceEvol
 const recentTransactions = async (req, res) => res.json({ items: await service.recentMovements(req.user.id, req.validated.query) });
 const upcoming = async (req, res) => res.json({ items: await service.upcoming(req.user.id, req.validated.query) });
 
-module.exports = { summary, monthlyComparison, expensesByCategory, cashFlow, recentTransactions, upcoming };
+const onboarding = async (req, res) => res.json(await service.onboarding(req.user.id));
+
+module.exports = { onboarding, summary, monthlyComparison, expensesByCategory, cashFlow, recentTransactions, upcoming };

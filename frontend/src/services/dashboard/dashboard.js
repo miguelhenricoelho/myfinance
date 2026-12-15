@@ -9,4 +9,5 @@ export const dashboardApi = {
   balanceEvolution: (params) => get('cash-flow', params).then((d) => d.items),
   recent: (params) => get('recent-transactions', params).then((d) => d.items),
   upcoming: (params) => get('upcoming', params).then((d) => d.items),
+  onboarding: () => get('onboarding'),
 };

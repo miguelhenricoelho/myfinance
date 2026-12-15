@@ -22,11 +22,11 @@ const buildSession = (user) => ({ token: signToken(user), user: user.toPublicJSO
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
 
 /** Cria um token novo e invalida os anteriores do mesmo tipo. Devolve o token em texto (só vai no e-mail). */
-const issueToken = async (Model, userId, ttl) => {
+const issueToken = async (Model, userId, ttl, extra = {}) => {
   const token = crypto.randomBytes(32).toString('base64url');
   await sequelize.transaction(async (transaction) => {
     await Model.update({ usedAt: new Date() }, { where: { userId, usedAt: null }, transaction });
-    await Model.create({ userId, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + ttl) }, { transaction });
+    await Model.create({ userId, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + ttl), ...extra }, { transaction });
   });
   return token;
 };
@@ -125,12 +125,21 @@ const verifyEmail = async ({ token }) => {
     // Uma conta desativada pelo administrador não volta a ficar ativa por um link antigo
     if (found.status === 'inactive') throw AppError.forbidden('Esta conta está desativada.', 'ACCOUNT_INACTIVE');
 
+    // Link de troca de e-mail: o endereço novo só vale depois de confirmado
+    if (record.newEmail) {
+      const taken = await User.findOne({ where: { email: record.newEmail, id: { [Op.ne]: found.id } }, transaction });
+      if (taken) throw AppError.conflict('Este e-mail passou a ser usado por outra conta.', 'EMAIL_IN_USE');
+      await found.update({ email: record.newEmail, emailVerifiedAt: new Date() }, { transaction });
+      found.changedEmail = true;
+      return found;
+    }
+
     await found.update({ status: 'active', emailVerifiedAt: found.emailVerifiedAt || new Date(), lastLoginAt: new Date() }, { transaction });
     return found;
   });
 
-  // Confirmou: já entra no app
-  return buildSession(user);
+  // Confirmou: já entra no app (emailChanged diferencia a troca de e-mail do cadastro)
+  return { ...buildSession(user), emailChanged: Boolean(user.changedEmail) };
 };
 
 // Sempre responde igual, exista o e-mail ou não (não revela quem tem conta)
@@ -175,4 +184,11 @@ const resetPassword = async ({ token, password }) => {
   return buildSession(user);
 };
 
-module.exports = { register, login, verifyEmail, resendVerification, forgotPassword, resetPassword };
+/** Manda o link de confirmação para o e-mail novo (usado pela troca de e-mail no perfil). */
+const sendEmailChange = async (user, newEmail) => {
+  const token = await issueToken(EmailVerification, user.id, VERIFY_TTL, { newEmail });
+  const message = templates.changeEmail({ name: user.name, newEmail, url: `${appUrl}/confirmar-email?token=${token}` });
+  await email.send({ to: { email: newEmail, name: user.name }, ...message });
+};
+
+module.exports = { sendEmailChange, register, login, verifyEmail, resendVerification, forgotPassword, resetPassword };

@@ -13,6 +13,7 @@ const attributes = () => ({
 });
 
 class EmailVerification extends Model {}
+// Na troca de e-mail, o endereço novo fica no próprio token até ser confirmado
 class PasswordReset extends Model {}
 
 module.exports = (sequelize) => {
@@ -24,7 +25,10 @@ module.exports = (sequelize) => {
     updatedAt: false,
   });
 
-  EmailVerification.init(attributes(), options('EmailVerification', 'email_verifications'));
+  EmailVerification.init(
+    { ...attributes(), newEmail: { type: DataTypes.STRING(160), allowNull: true } },
+    options('EmailVerification', 'email_verifications'),
+  );
   PasswordReset.init(attributes(), options('PasswordReset', 'password_resets'));
 
   return { EmailVerification, PasswordReset };

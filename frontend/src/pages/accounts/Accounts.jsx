@@ -73,11 +73,16 @@ export default function Accounts() {
   const renderCard = (account, i) => {
     const Icon = TYPE_ICONS[account.type] || Wallet;
     const isInactive = account.status === 'inactive';
+    const bank = bankStyle(account.institution, account.name);
 
     return (
-      <article key={account.id} className={`${styles.card} ${isInactive ? styles.cardOff : ''}`} style={{ '--i': i }}>
+      <article
+        key={account.id}
+        className={`${styles.card} ${bank ? styles.cardBank : ''} ${isInactive ? styles.cardOff : ''}`}
+        style={{ '--i': i, ...bank }}
+      >
         <div className={styles.cardTop}>
-          <span className={styles.typeIc} style={bankStyle(account.institution, account.name)}>
+          <span className={styles.typeIc}>
             <Icon size={19} strokeWidth={1.6} />
           </span>
           <div className={styles.cardName}>

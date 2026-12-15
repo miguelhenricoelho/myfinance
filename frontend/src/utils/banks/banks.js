@@ -58,8 +58,8 @@ export const readableOn = (hex) => {
   return luminance > 0.45 ? '#1a1917' : '#ffffff';
 };
 
-/** Estilo pronto para o quadrado do ícone: { background, color } ou undefined (usa o verde padrão). */
+/** Variáveis para pintar o cartão da conta com a cor do banco, ou undefined (fica no papel padrão). */
 export const bankStyle = (...texts) => {
   const bank = findBank(...texts);
-  return bank ? { background: bank.color, color: readableOn(bank.color) } : undefined;
+  return bank ? { '--banco': bank.color, '--sobre-banco': readableOn(bank.color) } : undefined;
 };
